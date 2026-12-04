@@ -2,6 +2,8 @@
 
 소스 코드는 비공개 저장소에 있고, 이 저장소에는 포트폴리오 문서만 공개합니다.
 
+**웹 사이트: https://terrordrop.github.io/portfolio/**
+
 | 프로젝트 | 내용 | 웹 | PDF |
 |---|---|---|---|
 | **java-coder-agent** | 사내 자바 컨벤션을 QLoRA 로 학습한 로컬 코딩 에이전트 (vLLM, FastAPI, IntelliJ 플러그인) | [java-coder-agent/index.html](java-coder-agent/index.html) | [portfolio.pdf](java-coder-agent/portfolio.pdf) |
