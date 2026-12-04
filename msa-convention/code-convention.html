@@ -1,0 +1,311 @@
+<title>Spring Cloud MSA 자바 코드 컨벤션</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+@page { size: A4; margin: 15mm 14mm 16mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: "Malgun Gothic", sans-serif; color: #1f2933; font-size: 9.6pt; line-height: 1.6; margin: 0; }
+.cover { height: 262mm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+.cover .top { margin-top: 42mm; }
+.cover .kicker { font-size: 10pt; font-weight: 700; color: #2f6fde; letter-spacing: 2px; }
+.cover h1 { font-size: 30pt; line-height: 1.25; margin: 10px 0 14px; color: #102a43; letter-spacing: -0.5px; }
+.cover .lead { font-size: 12pt; color: #486581; }
+.cover .principle { margin-top: 26px; border-left: 4px solid #2f6fde; background: #f5f8ff; padding: 12px 16px; font-size: 10.5pt; }
+.cover .chips span { display: inline-block; border: 1px solid #bcccdc; border-radius: 12px; padding: 3px 10px; margin: 0 6px 6px 0; font-size: 8.8pt; color: #334e68; }
+.cover .foot { font-size: 9pt; color: #829ab1; border-top: 1px solid #d9e2ec; padding-top: 10px; }
+h2 { font-size: 14pt; color: #102a43; border-bottom: 2px solid #102a43; padding-bottom: 5px; margin: 22px 0 10px; break-after: avoid; }
+h2.newpage { page-break-before: always; margin-top: 0; }
+h3 { font-size: 11pt; color: #243b53; margin: 16px 0 6px; break-after: avoid; }
+p { margin: 4px 0 8px; }
+ul { margin: 4px 0 10px; padding-left: 18px; } li { margin: 2px 0; }
+code { font-family: Consolas, monospace; background: #f0f4f8; padding: 0 4px; border-radius: 3px; font-size: 8.6pt; }
+pre { font-family: Consolas, monospace; background: #102a43; color: #e6edf3; padding: 9px 11px; border-radius: 6px; font-size: 7.7pt; line-height: 1.45; white-space: pre-wrap; break-inside: avoid; margin: 6px 0 12px; }
+pre .c { color: #8da2b8; } pre .bad { color: #ff7b72; } pre .ok { color: #7ee787; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 8.7pt; break-inside: auto; }
+tr { break-inside: avoid; }
+th, td { border: 1px solid #d9e2ec; padding: 4px 7px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #f0f4f8; color: #243b53; }
+td:first-child { white-space: nowrap; font-weight: 700; color: #243b53; }
+.callout { border-left: 4px solid #2f6fde; background: #f5f8ff; padding: 8px 12px; margin: 8px 0 12px; }
+.lock, .review { display: inline-block; font-size: 7.5pt; font-weight: 700; padding: 0 6px; border-radius: 8px; vertical-align: middle; }
+.lock { background: #e8f0fe; color: #2f6fde; } .review { background: #fff4e5; color: #b45309; }
+
+/* layout: 웹에서는 A4 페이지를 흰 시트 카드로 세로 배치 (문서형, 라이트 단일 테마) */
+:root { color-scheme: light; --ground: #eef2f6; --sheet: #ffffff; --line: #d9e2ec; --ink: #1f2933; }
+html, body { background: var(--ground); }
+body { color: var(--ink); font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 15px; }
+.web { max-width: 880px; margin: 0 auto; padding-block: 24px 48px;
+       padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.page, .cover { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px;
+                padding: 32px clamp(18px, 4vw, 44px); margin-bottom: 20px; min-width: 0; }
+.cover { height: auto; gap: 28px; }
+.cover .top, .cover-top { margin-top: 8px; }
+h2.newpage { margin-top: 30px; }
+pre { overflow-x: auto; }
+svg { max-width: 100%; height: auto; }
+@media (max-width: 640px) {
+  .grid, .grid3 { grid-template-columns: 1fr; }
+  table { display: block; overflow-x: auto; }
+  h1, .cover h1 { font-size: 26px; }
+}
+</style>
+<main class="web">
+<section class="cover">
+  <div class="top">
+    <div class="kicker">CODE CONVENTION · v1.0</div>
+    <h1>Spring Cloud MSA<br>자바 코드 컨벤션</h1>
+    <div class="lead">모든 MSA 서비스를 같은 소스 구조, 클린 코드, 클린 아키텍처로 만들기 위한 규칙</div>
+    <div class="principle"><b>기본 원칙 — 단일 책임 원칙(SRP)</b><br>하나의 클래스는 하나의 기능만 담당한다. Service는 컴포넌트를 조합하고, 분기는 interface와 구현체 List로 처리한다.</div>
+    <div class="chips" style="margin-top:22px;">
+      <span>패키지 구조</span><span>Map 금지</span><span>Model 접미사</span><span>core.jar</span><span>분기문 추상화</span><span>private 메소드 지양</span>
+      <span>Service 조합</span><span>Util 금지</span><span>Gradle · Jib</span><span>Registry · Harbor</span><span>테스트 커버리지 90%</span><span>추가 규칙 A01~A12</span><span>권장 B01~B12</span>
+    </div>
+  </div>
+  <div class="foot">자동검사 규칙은 msa-convention 플러그인이 빌드 시 검사하며, 위반하면 빌드가 실패한다. · java -jar msa-convention.jar rules</div>
+</section><div class="page">
+<div class="callout">목적: 모든 Spring Cloud 기반 MSA 프로젝트가 <b>동일한 소스 구조</b>, <b>클린 코드</b>, <b>클린 아키텍처</b>를 갖도록 한다.<br>모든 코드는 <b>단일 책임 원칙(SRP)</b> 위에서 동작한다. 하나의 클래스는 하나의 기능만 담당한다.</div><ul><li>모든 프로젝트는 <code>java -jar msa-convention.jar new ...</code> 로 생성한다.</li><li>생성된 프로젝트는 <code>kr.tenbyten.msa-convention</code> Gradle 플러그인을 적용하며, <b><code>compileJava</code> 전에 컨벤션 검사(<code>msaConventionCheck</code>)가 실행되어 위반 시 빌드가 실패</b>한다.</li><li><code>check</code> / <code>build</code> 는 테스트 커버리지(<b>90% 이상</b>)도 검사한다. (T01)</li><li>규칙 ID 옆의 <span class="lock">자동검사</span> 는 빌드 시 자동 검사, <span class="review">리뷰</span> 는 코드리뷰 검사 항목이다.</li><li>정말 불가피한 예외는 해당 메소드/클래스에 <code>@SuppressWarnings("msa:규칙ID")</code> 를 달고 <b>사유를 주석으로 남긴다</b>. (빌드 로그에 경고로 집계되며 리뷰 대상이다)</li></ul><pre class="bash">java -jar msa-convention.jar rules     # 자동 검사 규칙 목록
+./gradlew msaConventionCheck           # 검사만 실행 (리포트: build/reports/msa-convention/report.txt)</pre><h2>목차</h2><table><thead><tr><th>ID</th><th>규칙</th><th>검사</th></tr></thead><tbody><tr><td>R00</td><td>패키지 구조</td><td><span class="lock">자동검사</span></td></tr><tr><td>R01</td><td>비즈니스 로직에서 Map 사용 금지</td><td><span class="lock">자동검사</span></td></tr><tr><td>R02</td><td>데이터 객체는 <code>Model</code> 접미사</td><td><span class="lock">자동검사</span></td></tr><tr><td>R03A / R03B</td><td>공통 설정/Model 은 core.jar (Nexus)</td><td><span class="lock">자동검사</span></td></tr><tr><td>R04</td><td>분기문 내부에 비즈니스 로직 금지 → interface + 구현체 List</td><td><span class="lock">자동검사</span></td></tr><tr><td>R05</td><td>private 메소드 지양 → 함수형 인터페이스 / 컴포넌트</td><td><span class="lock">자동검사</span></td></tr><tr><td>R06</td><td>Service 는 조합만 담당</td><td><span class="lock">자동검사</span></td></tr><tr><td>R07</td><td>Util 클래스 금지</td><td><span class="lock">자동검사</span></td></tr><tr><td>R08</td><td>Gradle 빌드, Jib 이미지 빌드</td><td><span class="lock">자동검사</span></td></tr><tr><td>R09</td><td>개발 Docker Registry / 운영 Harbor</td><td><span class="lock">자동검사</span></td></tr><tr><td>R10</td><td>컨벤션 위반 시 빌드 실패</td><td><span class="lock">자동검사</span></td></tr><tr><td>S01</td><td>인증정보 하드코딩 금지</td><td><span class="lock">자동검사</span></td></tr><tr><td>T01 ~ T05</td><td>테스트: 커버리지 90%, service 목업 / controller <code>@SpringBootTest</code> / Repository slice / 컴포넌트 단위</td><td><span class="lock">자동검사</span></td></tr><tr><td>A01 ~ A12</td><td>추가 컨벤션 (주입, 계층, 예외, 응답 ...)</td><td><span class="lock">자동검사</span></td></tr><tr><td>B01 ~ B12</td><td>추가 권장 컨벤션 (API, 로깅, 테스트, Git ...)</td><td><span class="review">리뷰</span></td></tr></tbody></table><h2 class="newpage">R00. 패키지 구조 <span class="lock">자동검사</span></h2><pre class="">kr.tenbyten
+├── XxxServiceApplication.java          @SpringBootApplication 만 루트에 둔다
+├── client                              외부(다른 MSA 서비스)와 통신하는 모듈 : Feign Client
+│   └── {order | user | common ...}     대상 서비스 별 패키지
+│       ├── handler                     Feign 호출을 감싸는 Handler (fallback, 예외 변환)
+│       ├── model
+│       │   ├── request                 전송 Model
+│       │   └── response                수신 Model
+│       └── service                     @FeignClient Interface
+└── {domain}                            서비스의 비즈니스 모듈 (product, order ...)
+    ├── controller
+    │   ├── api
+    │   │   ├── front                   화면(Front / Admin)에서 호출하는 Controller
+    │   │   └── internal                내부 MSA 서버간 통신 Controller
+    │   └── model
+    │       ├── request                 요청 Model
+    │       └── response                응답 Model
+    ├── converter                       MapStruct 로 구현된 Entity &lt;-&gt; Model 변환 Interface
+    ├── persistence                     JPA / QueryDSL / Spring Data 저장소 접근
+    │   ├── repository                  RDB 리파지토리
+    │   │   ├── custom                  QueryDSL Interface
+    │   │   ├── entity                  Table Entity
+    │   │   └── impl                    QueryDSL 구현 Class
+    │   └── couchbase                   Couchbase 리파지토리 (custom / entity / impl 동일)
+    ├── queue                           RabbitMQ 연동
+    │   ├── consumer                    자신의 Queue 소비
+    │   ├── message                     Queue 메시지 Model
+    │   ├── producer                    이벤트 발행
+    │   └── properties                  Produce 되는 Queue 정보
+    └── service                         Service = 컴포넌트 조합 (R06)
+        ├── dao                         조회 : Repository + Converter 를 묶어 Model 반환
+        ├── validator                   검증 : 검증 규칙 1개 = 구현체 1개
+        ├── executor                    처리 : 처리 1개 = 구현체 1개 (supports 로 선택)
+        ├── delegator                   위임 : 구현체 List 에서 맞는 컴포넌트 선택 (분기문 대체)
+        └── generator                   생성 / 후가공 : 결과 Model 생성, 응답 가공</pre><ul><li>위 목록에 없는 패키지는 빌드 실패. <code>kr.tenbyten.core</code> 패키지는 <b>core.jar 에만</b> 존재한다 (서비스에 만들면 실패).</li><li>정말 필요한 패키지는 아키텍처 리뷰 후 <code>msaConvention { additionalPackagePatterns = ['product\\.batch'] }</code> 로 추가한다.</li><li><code>service.executor</code>, <code>service.validator</code> 등은 기능별 하위 패키지를 허용한다. (<code>service.executor.register</code>)</li></ul><h2>R01. 비즈니스 로직에서 Map 을 사용하지 않는다 <span class="lock">자동검사</span></h2><p>가독성이 좋은 코드는 <b>눈으로 보고 내용을 알 수 있어야</b> 한다. <code>Map&lt;String, Object&gt;</code> 는 무엇이 들어있는지 알 수 없다.</p><pre class="java"><span class="c">// <span class="bad">❌</span></span>
+Map&lt;String, Object&gt; result = new HashMap&lt;&gt;();
+result.put("product", product);
+result.put("stock", stock);
+
+<span class="c">// <span class="ok">✅</span> 내용물이 보이는 Model</span>
+@Getter
+@Builder
+public class ProductStockModel {
+    private final ProductModel product;
+    private final int stock;
+}</pre><ul><li><code>Map</code> 계열 타입, <code>Map.of()</code>, <code>Collectors.toMap / groupingBy / partitioningBy</code> 모두 검사 대상이다.</li><li>그룹핑이 필요하면 <code>List&lt;GroupModel&gt;</code> (key + items 를 가진 Model) 로 표현한다.</li></ul><h2>R02. 데이터를 주고받는 객체는 <code>Model</code> 접미사로 통일한다 <span class="lock">자동검사</span></h2><ul><li><code>XxxDto</code>, <code>XxxDTO</code>, <code>XxxVo</code>, <code>XxxVO</code> 금지 → <code>XxxModel</code></li><li><code>model</code> / <code>message</code> 패키지의 클래스는 반드시 <code>Model</code> 로 끝난다.</li><li><code>Model</code> 로 끝나는 클래스는 <code>model</code> / <code>message</code> 패키지에만 둔다.</li><li>요청/응답 구분은 패키지(<code>model.request</code>, <code>model.response</code>)로 한다. 예) <code>controller.model.request.ProductRegisterModel</code></li></ul><h2>R03. 공통 설정 / Model 은 core.jar 로 묶어 Nexus 에 배포한다 <span class="lock">자동검사</span></h2><p><b>R03A</b> 개별 서비스에 <code>@Configuration</code> / <code>@AutoConfiguration</code> 클래스, <code>config</code> 패키지를 만들지 않는다.<br><b>R03B</b> 모든 서비스는 <code>build.gradle</code> 에 Nexus 저장소와 <code>com.terrordrop:core</code> 의존성을 선언한다. 없으면 빌드 실패.</p><pre class="groovy">repositories {
+    mavenCentral()
+    maven {
+        url = uri('http://127.0.0.1:18081/repository/maven-snapshots/')
+        allowInsecureProtocol = true            // http 저장소일 때만
+        credentials {                           // 인증정보는 환경변수 / ~/.gradle/gradle.properties 로만 (S01)
+            username = findProperty('nexusUsername') ?: System.getenv('NEXUS_USERNAME')
+            password = findProperty('nexusPassword') ?: System.getenv('NEXUS_PASSWORD')
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.terrordrop:core:0.0.0347-SNAPSHOT'   // core.jar (R03B)
+}</pre><ul><li><code>java -jar msa-convention.jar new ...</code> 가 위 블록을 그대로 생성한다. 저장소 / 버전은 <code>--nexus-url</code>, <code>--core-version</code> 으로 바꿀 수 있다.</li><li><code>username</code> / <code>password</code> 에 값을 직접 쓰면 S01 위반으로 빌드가 실패한다. 개인 PC 는 환경변수 <code>NEXUS_USERNAME</code> / <code>NEXUS_PASSWORD</code> 또는 <code>~/.gradle/gradle.properties</code>, CI 는 Secret 으로 주입한다.</li><li>검사 좌표는 <code>msaConvention { coreCoordinate = 'com.terrordrop:core' }</code> (기본값). core 없는 테스트 환경만 <code>--without-core</code> (<code>requireCore = false</code>).</li></ul><p>core.jar 가 제공하는 것 (서비스에서 중복 구현 금지)</p><table><thead><tr><th>core 패키지</th><th>내용</th></tr></thead><tbody><tr><td><code>core.config</code></td><td>Jackson, JPA/QueryDSL(<code>JPAQueryFactory</code>), Feign, RabbitMQ, Swagger, Web(MVC), 보안 공통 설정</td></tr><tr><td><code>core.wrapper</code></td><td><code>ResultResponse&lt;T&gt;</code>, <code>EmptyResultModel</code>, 페이징 Wrapper</td></tr><tr><td><code>core.exception</code></td><td><code>NodataFoundException</code> 등 공통 예외 + 전역 <code>@RestControllerAdvice</code></td></tr><tr><td><code>core.code</code></td><td>공통 코드 enum + JPA <code>AttributeConverter</code></td></tr><tr><td><code>core.constant</code></td><td>공통 상수 (<code>HEADER_USER_ID</code> ...)</td></tr><tr><td><code>core.model</code></td><td>서비스 간 공유 Model</td></tr></tbody></table><ul><li>서비스 고유 설정값은 <code>application.yaml</code> + <code>@ConfigurationProperties</code> 클래스(<code>queue.properties</code> 등)로만 주입받는다.</li><li>core 변경은 core 프로젝트에 PR → Nexus 배포 → 각 서비스는 <code>build.gradle</code> 의 core 버전(<code>com.terrordrop:core:{버전}</code>)만 올린다.</li></ul><h2>R04. if~else / switch~case 내부에 비즈니스 로직을 넣지 않는다 <span class="lock">자동검사</span></h2><p>분기마다 비즈니스 로직을 호출해서 나오는 결과는 <b>데이터만 다를 뿐 형태는 똑같다.</b> 형태가 다르다면 설계가 잘못된 것이다.<br>분기가 필요한 비즈니스 로직은 <b>interface 로 추상화</b>하고, <b>구현체들을 <code>List</code> 로 주입</b>받아 처리한다.</p><pre class="java"><span class="c">// <span class="bad">❌</span> 분기문 안에서 비즈니스 로직 호출</span>
+public void register(ProductRegisterModel model) {
+    if (model.getType() == ProductType.TICKET) {
+        ticketRegister.register(model);
+    } else if (model.getType() == ProductType.TRAVEL) {
+        travelRegister.register(model);
+    } else {
+        normalRegister.register(model);
+    }
+}</pre><pre class="java"><span class="c">// <span class="ok">✅</span> 1. 기능 interface</span>
+public interface ProductRegisterExecutor {
+    boolean supports(ProductType productType);
+    ProductModel execute(ProductRegisterModel model);
+}
+
+<span class="c">// <span class="ok">✅</span> 2. 기능별 구현체 (하나의 클래스 = 하나의 기능)</span>
+@Component
+@RequiredArgsConstructor
+public class TicketProductRegisterExecutor implements ProductRegisterExecutor {
+    private final ProductDao productDao;
+
+    @Override
+    public boolean supports(ProductType productType) {
+        return productType == ProductType.TICKET;
+    }
+
+    @Override
+    public ProductModel execute(ProductRegisterModel model) {
+        return productDao.saveTicket(model);
+    }
+}
+
+<span class="c">// <span class="ok">✅</span> 3. delegator : 구현체 List 에서 선택해서 위임</span>
+@Component
+@RequiredArgsConstructor
+public class ProductRegisterDelegator {
+    private final List&lt;ProductRegisterExecutor&gt; productRegisterExecutors;
+
+    public ProductModel delegate(ProductRegisterModel model) {
+        return productRegisterExecutors.stream()
+                .filter(executor -&gt; executor.supports(model.getType()))
+                .findFirst()
+                .orElseThrow(() -&gt; new UnsupportedProductTypeException(model.getType()))
+                .execute(model);
+    }
+}</pre><ul><li>검사 대상: 스프링 빈(@Service/@Component/@Controller/@RestController/@Repository) 안의 if/else, switch, 삼항연산자 <b>내부</b>에서 주입받은 빈 또는 자기 메소드를 호출하는 경우.</li><li>조건식 자체(<code>if (validator.isInvalid(x))</code>)와 가드절(<code>if (x == null) throw ...</code>)은 허용한다.</li></ul><h2>R05. private 메소드를 지양한다 <span class="lock">자동검사</span></h2><p>코드를 추적해 들어갔다가 원래 보려던 코드로 돌아오면 흐름을 놓치기 쉽다.<br><b>위에서 아래로 읽히도록</b> 이름이 설명이 되는 <b>함수형 인터페이스 지역변수</b>를 사용하거나, 기능 자체를 <b>별도 컴포넌트</b>로 분리한다.<br>메소드명/변수명이 길어도 설명이 되는 것이 클린한 코드다.</p><pre class="java"><span class="c">// <span class="bad">❌</span></span>
+public List&lt;ProductModel&gt; listDisplayProducts(long brandId) {
+    return productDao.listByBrand(brandId).stream()
+            .filter(this::isDisplayable)
+            .map(this::applyDiscount)
+            .toList();
+}
+private boolean isDisplayable(ProductModel p) { ... }
+private ProductModel applyDiscount(ProductModel p) { ... }
+
+<span class="c">// <span class="ok">✅</span> 위에서 아래로 읽힌다</span>
+public List&lt;ProductModel&gt; listDisplayProducts(long brandId) {
+    Predicate&lt;ProductModel&gt; isOnSaleAndHasStock = product -&gt; product.getStatus() == ProductStatus.ON_SALE &amp;&amp; product.getStock() &gt; 0;
+    UnaryOperator&lt;ProductModel&gt; applyBrandDiscountPrice = product -&gt; product.withPrice(discountPriceGenerator.generate(product));
+
+    return productDao.listByBrand(brandId).stream()
+            .filter(isOnSaleAndHasStock)
+            .map(applyBrandDiscountPrice)
+            .toList();
+}</pre><p>QueryDSL 동적 조건도 동일하다.</p><pre class="java">Function&lt;Long, BooleanExpression&gt; equalsUserIdIfPresent = userId -&gt; userId == 0 ? null : tblMyBaguniLogEntity.id.eq(userId);</pre><h2>R06. Service Layer 는 모든 비즈니스 로직을 책임지지 않는다 <span class="lock">자동검사</span></h2><p>Service 는 <b>추상화된 모듈들의 조합</b>으로 결과만 반환한다. 대부분의 서비스 메소드는 다음 과정을 거친다.</p><pre class="">조회(dao) → 검증(validator) → 처리(executor / delegator) → 필요시 후가공(generator)</pre><pre class="java">@Service
+@RequiredArgsConstructor
+public class ProductService {
+    private final ProductDao productDao;
+    private final List&lt;ProductRegisterValidator&gt; productRegisterValidators;
+    private final ProductRegisterDelegator productRegisterDelegator;
+    private final ProductResponseGenerator productResponseGenerator;
+
+    @Transactional
+    public ProductResponseModel registerProduct(ProductRegisterModel model) {
+        BrandModel brand = productDao.getBrand(model.getBrandId());                       <span class="c">// 조회</span>
+        productRegisterValidators.forEach(validator -&gt; validator.validate(model, brand)); <span class="c">// 검증</span>
+        ProductModel registered = productRegisterDelegator.delegate(model);               <span class="c">// 처리</span>
+        return productResponseGenerator.generate(registered, brand);                      <span class="c">// 후가공</span>
+    }
+}</pre><p>자동 검사 (<code>service</code> 패키지의 <code>*Service</code> 클래스)</p><ul><li>Repository / EntityManager / JPAQueryFactory / JdbcTemplate / Mapper 직접 주입, persistence import 금지 → <code>service.dao</code> 를 통해 조회</li><li>반복문(for / while / do) 금지 → executor / generator</li><li>public 메소드 구문 수 기본 10 개 이하 (<code>msaConvention { maxServiceMethodStatements = 10 }</code>)</li></ul><h2>R07. Util 클래스를 만들지 않는다 <span class="lock">자동검사</span></h2><p>대부분의 기능은 이미 검증된 오픈소스에 있다. 불필요한 Util 클래스는 같은 기능이 여기저기 중복 구현되게 만든다.</p><table><thead><tr><th>필요 기능</th><th>사용 라이브러리</th></tr></thead><tbody><tr><td>문자열 / 숫자 / 배열</td><td><code>org.apache.commons:commons-lang3</code> (<code>StringUtils</code>, <code>NumberUtils</code>, <code>ObjectUtils</code>)</td></tr><tr><td>컬렉션</td><td><code>commons-collections4</code> (<code>CollectionUtils</code>, <code>ListUtils</code>)</td></tr><tr><td>텍스트 / 이스케이프</td><td><code>commons-text</code></td></tr><tr><td>날짜</td><td><code>java.time</code> + <code>DateTimeFormatter</code></td></tr><tr><td>객체 변환</td><td>MapStruct (<code>converter</code>)</td></tr></tbody></table><ul><li><code>*Util(s)</code>, <code>*Helper(s)</code>, <code>*Utility</code>, <code>*Tool(s)</code> 이름, 정적 메소드만 가진 클래스 금지.</li><li>도메인 특화 로직이 반복된다면 Util 이 아니라 <b>하나의 기능을 가진 컴포넌트(빈)</b> 로 만든다.</li></ul><h2>R08. Gradle 로 빌드하고, Docker 이미지는 Jib 으로 빌드한다 <span class="lock">자동검사</span></h2><ul><li><code>pom.xml</code>, <code>mvnw</code>, <code>.mvn/</code> 이 있으면 빌드 실패.</li><li><code>Dockerfile</code> 이 있으면 빌드 실패. 이미지는 <code>com.google.cloud.tools.jib</code> 플러그인으로만 빌드한다.</li><li>라이브러리 버전은 msa-convention 이 생성한 <code>build.gradle</code> 기준으로 통일한다 (Spring Boot / Spring Cloud / Jib / MapStruct).</li></ul><h2>R09. 개발 이미지는 사내 Docker Registry, 운영 이미지는 Harbor <span class="lock">자동검사</span></h2><pre class="bash">./gradlew jib -Pprofile=develop   # docker-registry-url/{서비스}-develop
+./gradlew jib -Pprofile=staging   # docker-registry-url/{서비스}-staging
+./gradlew jib -Pprofile=product   # harbor-url/{서비스}-product</pre><ul><li><code>jib.to.image = msaConvention.targetImage(profile)</code> 를 사용한다. 직접 다른 레지스트리를 쓰면 빌드 실패.</li><li>운영 profile 목록: <code>product</code>, <code>prod</code>, <code>production</code> (<code>msaConvention { productionProfiles = [...] }</code>)</li><li>레지스트리 주소는 <code>gradle.properties</code> 의 <code>msa.registry.dev</code> / <code>msa.registry.prod</code> 로 관리한다.</li></ul><h2>R10. 컨벤션 위반 시 빌드가 실패한다 <span class="lock">자동검사</span></h2><ul><li><code>compileJava</code>, <code>check</code>, <code>jib*</code> 태스크는 모두 <code>msaConventionCheck</code> 에 의존한다. 위반 코드는 컴파일도, 이미지 push 도 되지 않는다.</li><li>CI 에서도 동일하게 <code>./gradlew build</code> 로 검사된다.</li></ul><h2>S01. 인증정보를 하드코딩하지 않는다 <span class="lock">자동검사</span></h2><p><code>build.gradle</code>, <code>settings.gradle</code>, <code>gradle.properties</code> 에 비밀번호/토큰을 쓰면 빌드 실패.</p><pre class="properties"># ~/.gradle/gradle.properties (개인 PC, 저장소에 커밋되지 않음)
+nexusUsername=...
+nexusPassword=...
+dockerUsername=...
+dockerPassword=...</pre><p>CI 는 환경변수 <code>NEXUS_USERNAME / NEXUS_PASSWORD / DOCKER_USERNAME / DOCKER_PASSWORD</code> (Secret) 로 주입한다.<br>이미 저장소에 커밋된 비밀번호는 <b>즉시 변경(rotate)</b> 한다.</p><h2 class="newpage">T. 테스트 — 커버리지 90% 이상 <span class="lock">자동검사</span></h2><p>모든 코드는 테스트로 증명한다. 테스트 종류는 <b>계층마다 하나로 정해져 있고</b>, 빌드가 테스트의 존재와 형태, 커버리지를 모두 검사한다.</p><table><thead><tr><th>ID</th><th>대상</th><th>테스트 종류</th><th>필수 형태</th></tr></thead><tbody><tr><td>T01</td><td>프로젝트 전체</td><td>JaCoCo 커버리지</td><td>라인 / 브랜치 커버리지 <b>90% 이상</b>. 테스트가 하나도 없으면 실패</td></tr><tr><td>T02</td><td><code>service</code> 패키지 <code>@Service</code></td><td>목업(Mock) 단위 테스트</td><td><code>@ExtendWith(MockitoExtension.class)</code> + <code>@Mock</code> / <code>@InjectMocks</code>. 스프링 컨텍스트 금지</td></tr><tr><td>T03</td><td><code>@RestController</code> / <code>@Controller</code></td><td><code>@SpringBootTest</code> 통합 테스트</td><td><b>모든 빈을 메모리에 올린다</b>: <code>classes</code> 지정 금지, <code>@MockBean</code> / <code>@MockitoBean</code> / <code>@SpyBean</code> 금지</td></tr><tr><td>T04</td><td><code>persistence</code> 의 <code>*Repository</code></td><td>slice 테스트</td><td><code>@DataJpaTest</code> (또는 <code>@DataMongoTest</code>, <code>@DataRedisTest</code> 등 <code>@Data*Test</code>)</td></tr><tr><td>T05</td><td><code>dao</code> / <code>validator</code> / <code>executor</code> / <code>delegator</code> / <code>generator</code> / <code>handler</code> / <code>consumer</code> / <code>producer</code> 컴포넌트</td><td>단위 테스트</td><td>스프링 컨텍스트 없이 <code>new</code> 또는 Mockito 로 생성</td></tr></tbody></table><ul><li>테스트 클래스는 대상과 같은 패키지에 <code>{대상클래스}Test</code> (또는 <code>Tests</code>, <code>IntegrationTest</code>, <code>IT</code>) 로 만든다. 이 이름으로 테스트를 찾는다.</li><li>테스트가 없거나 형태가 다르면 <code>msaConventionCheck</code> 가 실패하고, 커버리지가 기준 미만이면 <code>jacocoTestCoverageVerification</code> 이 실패한다. 둘 다 <code>check</code> / <code>build</code> 에 묶여 있다.</li></ul><h3>T01. 커버리지 90% 이상</h3><pre class="">test ─▶ jacocoTestReport          리포트: build/reports/jacoco/test/html/index.html
+check ─▶ msaCoverageDataCheck     테스트 실행 데이터(test.exec)가 없으면 실패
+      ─▶ jacocoTestCoverageVerification   LINE / BRANCH covered ratio &lt; minimumCoverage → 실패</pre><pre class="groovy">msaConvention {
+    minimumCoverage = 0.90                       // 기본값. 낮추는 것은 아키텍트 승인 필요
+    coverageExcludes.add('**/legacy/**')         // 측정 제외 추가 (기본 제외 목록에 더해진다)
+}</pre><ul><li>기본 제외: <code>*Application</code>, <code>model</code> / <code>message</code> / <code>properties</code> 패키지, MapStruct 구현체(<code>converter/**/*Impl</code>), QueryDSL <code>Q*</code> 클래스.</li><li>생성된 프로젝트의 <code>lombok.config</code> 는 <code>lombok.addLombokGeneratedAnnotation = true</code> 로 Lombok 이 만든 코드(getter, builder 등)를 측정에서 뺀다.</li><li>커버리지를 맞추려고 assert 없는 테스트를 쓰지 않는다. 모든 테스트는 결과를 검증(<code>assertThat</code>, <code>verify</code>)한다.</li></ul><h3>T02. service 는 목업 테스트</h3><p>Service 는 컴포넌트를 조합만 한다(R06). 그러니 테스트도 <b>조합 순서와 위임</b>만 검증하고, 협력 컴포넌트는 전부 Mock 이다.</p><pre class="java">@ExtendWith(MockitoExtension.class)
+class ProductServiceTest {
+
+    @Mock
+    ProductRegisterDelegator productRegisterDelegator;
+
+    @InjectMocks
+    ProductService productService;
+
+    @Test
+    @DisplayName("상품 등록은 delegator 에 위임한다")
+    void register() {
+        <span class="c">// given</span>
+        ProductRegisterModel model = ProductRegisterModel.builder().name("뮤지컬").productType("TICKET").price(1000).build();
+        ProductResponseModel expected = new ProductResponseModel("뮤지컬", "TICKET", 1000);
+        given(productRegisterDelegator.delegate(model)).willReturn(expected);
+
+        <span class="c">// when</span>
+        ProductResponseModel actual = productService.register(model);
+
+        <span class="c">// then</span>
+        assertThat(actual).isEqualTo(expected);
+        then(productRegisterDelegator).should().delegate(model);
+    }
+}</pre><pre class="java">@SpringBootTest                       <span class="c">// <span class="bad">❌</span> T02 - service 테스트에 스프링 컨텍스트 금지 (느리고, 조합이 아닌 구현을 테스트하게 된다)</span>
+class ProductServiceTest { ... }</pre><h3>T03. controller 는 @SpringBootTest 통합 테스트 (모든 빈을 메모리에)</h3><p>Controller 테스트는 <b>HTTP 요청 → Controller → Service → 컴포넌트 → 응답</b>까지 실제 빈으로 끝까지 흐르는지 확인한다.<br>가짜 빈을 끼우면 통합 테스트가 아니다.</p><pre class="java">@SpringBootTest                       <span class="c">// 전체 애플리케이션 컨텍스트 (classes 지정 금지)</span>
+@AutoConfigureMockMvc
+@ActiveProfiles("test")               <span class="c">// src/test/resources/application-test.yaml</span>
+class FrontProductControllerTest {
+
+    @Autowired
+    MockMvc mockMvc;
+
+    @Test
+    @DisplayName("POST /front/products - 티켓 상품을 등록한다")
+    void register() throws Exception {
+        mockMvc.perform(post("/front/products")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name": "뮤지컬", "productType": "TICKET", "price": 1000}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("뮤지컬"))
+                .andExpect(jsonPath("$.displayPrice").value(1000));
+    }
+}</pre><pre class="java">@WebMvcTest(FrontProductController.class)     <span class="c">// <span class="bad">❌</span> T03 - slice 가 아닌 전체 컨텍스트</span>
+@SpringBootTest(classes = TestConfig.class)   <span class="c">// <span class="bad">❌</span> T03 - 일부 빈만 올리지 않는다</span>
+@MockitoBean ProductService productService;   <span class="c">// <span class="bad">❌</span> T03 - 가짜 빈 금지</span></pre><ul><li>테스트 클래스 필드의 <code>@Autowired</code> 는 A01(필드 주입 금지)의 예외다. 테스트 소스는 A01 검사 대상이 아니다.</li><li>외부 의존(Config Server, Eureka)은 <code>application-test.yaml</code> 에서 끈다. 생성된 프로젝트에 기본 포함:</li></ul><pre class="yaml"># src/test/resources/application-test.yaml
+spring:
+  cloud:
+    config:
+      enabled: false
+eureka:
+  client:
+    enabled: false</pre><ul><li>DB / RabbitMQ / Redis 가 필요하면 Testcontainers 로 <b>실제 인프라</b>를 띄운다 (<code>@ServiceConnection</code>). H2 대체 금지 (B09).</li><li>다른 서비스(Feign) 호출은 빈을 Mock 하지 않고 WireMock 으로 HTTP 응답을 고정한다.</li></ul><h3>T04. Repository 는 slice 테스트</h3><pre class="java">@DataJpaTest
+@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
+@Testcontainers
+class ProductEntityRepositoryTest {
+
+    @Container
+    @ServiceConnection
+    static MySQLContainer&lt;?&gt; mysql = new MySQLContainer&lt;&gt;("mysql:8.4");
+
+    @Autowired
+    ProductEntityRepository productEntityRepository;
+
+    @Test
+    @DisplayName("브랜드별 전시 상품을 조회한다")
+    void findDisplayableByBrand() {
+        productEntityRepository.save(ProductEntity.builder().brandId(10L).displayYn("Y").build());
+
+        List&lt;ProductEntity&gt; products = productEntityRepository.findByBrandIdAndDisplayYn(10L, "Y");
+
+        assertThat(products).hasSize(1);
+    }
+}</pre><ul><li>JPA 매핑, 쿼리 메소드, QueryDSL 쿼리를 실제 DB 문법으로 검증한다. 서비스 로직은 넣지 않는다.</li></ul><h3>T05. 컴포넌트는 단위 테스트</h3><p>validator / executor / delegator / generator 는 기능이 하나라서(SRP) 테스트가 가장 쉽다. 스프링 없이 <code>new</code> 로 만든다.</p><pre class="java">class ProductRegisterDelegatorTest {
+
+    ProductRegisterExecutor ticketExecutor = new TicketProductRegisterExecutor();
+    ProductRegisterDelegator delegator = new ProductRegisterDelegator(List.of(ticketExecutor));
+
+    @Test
+    @DisplayName("상품 유형을 지원하는 executor 에 위임한다")
+    void delegate() {
+        ProductResponseModel response = delegator.delegate(ProductRegisterModel.builder().name("뮤지컬").productType("TICKET").price(1000).build());
+
+        assertThat(response.getProductType()).isEqualTo("TICKET");
+    }
+
+    @Test
+    @DisplayName("지원하는 executor 가 없으면 예외")
+    void unsupported() {
+        assertThatThrownBy(() -&gt; delegator.delegate(ProductRegisterModel.builder().name("책").productType("BOOKS").price(1000).build()))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+}</pre><ul><li>분기(R04)를 구현체 List 로 바꿨으므로, <b>구현체마다 테스트 1개 + delegator 의 "지원 없음" 테스트 1개</b>가 기본 세트다.</li><li>dao 처럼 Repository 를 쓰는 컴포넌트는 Repository 를 Mockito 로 목업한다 (DB 검증은 T04 의 몫).</li></ul><h2 class="newpage">추가 컨벤션 (자동 검사) <span class="lock">자동검사</span></h2><table><thead><tr><th>ID</th><th>규칙</th><th>이유 / 대안</th></tr></thead><tbody><tr><td>A01</td><td>필드/세터 주입(<code>@Autowired</code>, <code>@Inject</code>, <code>@Resource</code>, 필드 <code>@Value</code>) 금지</td><td><code>private final</code> + <code>@RequiredArgsConstructor</code>. 불변 + 테스트 용이. 설정값은 <code>@ConfigurationProperties</code> Model</td></tr><tr><td>A02</td><td>계층 의존 방향 준수</td><td><code>controller → service → dao/validator/executor/delegator/generator → persistence / client</code>. Controller 는 Service·Model 만, persistence 는 상위 계층 의존 금지, Model 은 로직 계층 의존 금지</td></tr><tr><td>A03</td><td>Entity 노출 금지</td><td>controller / model / client / queue 에서 Entity·<code>jakarta.persistence</code> 사용 금지. Entity ↔ Model 은 <code>converter</code>(MapStruct)</td></tr><tr><td>A04</td><td><code>System.out</code> / <code>System.err</code> / <code>printStackTrace()</code> 금지</td><td><code>@Slf4j</code> 의 <code>log.info(..)</code>, <code>log.error("..", exception)</code></td></tr><tr><td>A05</td><td><code>@Transactional</code> 은 service 계층에서만</td><td>트랜잭션 경계 = Service 메소드(조합 단위). Controller / Repository / Consumer 금지</td></tr><tr><td>A06</td><td>빈 catch 블록 금지</td><td>예외를 삼키지 않는다. core 공통 예외로 변환해 throw, 전역 핸들러(core)가 응답 처리</td></tr><tr><td>A07</td><td>RestController 응답은 <code>ResultResponse&lt;T&gt;</code></td><td>모든 서비스 응답 포맷 통일 (<code>msaConvention { responseWrapper = 'ResultResponse' }</code>)</td></tr><tr><td>A08</td><td><code>Optional</code> 은 반환 타입으로만</td><td>필드 / 파라미터 금지</td></tr><tr><td>A09</td><td><code>@FeignClient</code> 는 <code>client.{대상서비스}.service</code> 에만</td><td>외부 통신 위치 일원화. 호출은 <code>handler</code> 가 감싸서 예외/폴백 처리</td></tr><tr><td>A10</td><td>메소드 파라미터 4개 이하</td><td>초과 시 의미있는 Model 로 묶는다 (<code>maxMethodParameters</code>)</td></tr><tr><td>A11</td><td>와일드카드(<code>*</code>) import 금지</td><td>import 만 보고 의존 클래스를 알 수 있어야 한다</td></tr><tr><td>A12</td><td><code>return null</code> 금지</td><td>단건 <code>Optional</code>, 목록 <code>List.of()</code>, 없으면 안되는 값은 core 예외</td></tr></tbody></table><h2 class="newpage">추가 권장 컨벤션 (코드리뷰) <span class="review">리뷰</span></h2><h3>B01. 명명 규칙</h3><table><thead><tr><th>대상</th><th>규칙</th><th>예</th></tr></thead><tbody><tr><td>Controller</td><td><code>{화면/대상}{도메인}Controller</code></td><td><code>FrontProductController</code>, <code>InternalProductController</code></td></tr><tr><td>Service</td><td><code>{도메인}Service</code></td><td><code>ProductService</code></td></tr><tr><td>dao</td><td><code>{도메인}Dao</code>, 조회 메소드 <code>get</code> (단건, 없으면 예외) / <code>find</code> (Optional) / <code>list</code> (목록) / <code>exists</code> / <code>count</code></td><td><code>getProduct</code>, <code>findProduct</code>, <code>listProductsByBrand</code></td></tr><tr><td>validator</td><td><code>{대상}{검증내용}Validator</code></td><td><code>ProductPriceRangeValidator</code></td></tr><tr><td>executor</td><td><code>{대상}{처리}Executor</code></td><td><code>TicketProductRegisterExecutor</code></td></tr><tr><td>delegator</td><td><code>{대상}{처리}Delegator</code></td><td><code>ProductRegisterDelegator</code></td></tr><tr><td>generator</td><td><code>{결과}Generator</code></td><td><code>ProductResponseGenerator</code></td></tr><tr><td>Entity / Repository</td><td><code>{테이블}Entity</code>, <code>{테이블}EntityRepository</code>, 복합키 <code>{테이블}EntityId</code></td><td><code>ProductEntity</code></td></tr><tr><td>Converter</td><td><code>{도메인}Converter</code> (MapStruct <code>componentModel = "spring"</code>)</td><td><code>ProductConverter</code></td></tr><tr><td>Model</td><td><code>{도메인}{용도}Model</code></td><td><code>ProductRegisterModel</code></td></tr><tr><td>Boolean</td><td><code>is / has / can</code> 접두사</td><td><code>isDisplayable</code></td></tr><tr><td>컬렉션 변수</td><td>복수형</td><td><code>productRegisterExecutors</code></td></tr></tbody></table><h3>B02. REST API</h3><ul><li>URL 은 소문자 kebab-case, 자원은 복수 명사: <code>GET /front/products/{productId}</code></li><li><code>api.front</code> 는 <code>/front/<b></code>, <code>api.internal</code> 은 <code>/internal/</b></code> 로 시작한다. (Gateway 에서 <code>/internal/**</code> 외부 차단)</li><li>동사는 HTTP Method 로 표현한다. <code>POST /products</code> (등록), <code>PUT /products/{id}</code> (수정). <code>/save</code>, <code>/save/{id}</code> 같은 URL 금지.</li><li>요청 Model 은 <code>@Valid</code> + Bean Validation(<code>@NotNull</code>, <code>@Size</code>) 으로 입력 검증, 비즈니스 검증은 validator.</li><li>Swagger(OpenAPI) 어노테이션으로 모든 API / Model 필드를 문서화한다.</li></ul><h3>B03. Model 작성</h3><ul><li>Lombok <code>@Getter</code> + <code>@Builder</code> + <code>@NoArgsConstructor(access = PROTECTED)</code> + <code>@AllArgsConstructor</code> 기본. <code>@Data</code> 금지.</li><li>응답 Model 은 불변(setter 금지). 요청 Model 의 Controller 내 setter 변경 금지 (<code>productModel.setId(id)</code> → <code>toBuilder()</code> 또는 별도 파라미터).</li><li>단순 불변 데이터는 Java <code>record</code> 사용 가능 (<code>XxxModel</code> 접미사 동일).</li></ul><h3>B04. Entity / JPA</h3><ul><li>Entity 에 <code>@Setter</code>, <code>@Data</code> 금지. 상태 변경은 의미있는 메소드(<code>changePrice(..)</code>)로.</li><li>연관관계는 기본 <code>LAZY</code>. N+1 은 QueryDSL fetch join / Projection 으로 해결.</li><li>공통 컬럼(create_id, create_at, update_id, update_at)은 core 의 <code>BaseEntity</code> + JPA Auditing 사용.</li><li>Enum 컬럼은 core 의 <code>AttributeConverter</code> 로 저장 (ordinal 금지).</li></ul><h3>B05. 예외 처리</h3><ul><li>서비스 고유 예외는 core 의 공통 예외(<code>BusinessException</code> 계열)를 상속하고 에러코드 enum 을 가진다.</li><li>Controller 에서 try-catch 금지. 전역 <code>@RestControllerAdvice</code> (core) 가 <code>ResultResponse</code> 로 변환한다.</li><li>외부 호출(Feign) 실패는 <code>client.*.handler</code> 에서 core 예외로 변환한다.</li></ul><h3>B06. 로깅</h3><ul><li><code>@Slf4j</code> 사용, 문자열 연결 대신 placeholder: <code>log.info("product registered. productId={}", id)</code></li><li>개인정보(이름, 전화번호, 주소, 이메일, 카드번호)는 로그에 남기지 않거나 마스킹한다.</li><li>분산 추적은 Micrometer Tracing (traceId / spanId 를 로그 패턴에 포함 - core 설정).</li><li>ERROR 레벨은 즉시 대응이 필요한 경우만. 예상 가능한 비즈니스 예외는 WARN.</li></ul><h3>B07. MSA 통신</h3><ul><li>동기 호출(Feign)은 조회 위주, 타임아웃 / 재시도 / Circuit Breaker(Resilience4j) 설정은 core 공통값 사용.</li><li>상태 변경 전파는 RabbitMQ 이벤트(비동기)로. Consumer 는 <b>멱등성</b> 보장 (메시지 ID 중복 처리 방지).</li><li>다른 서비스의 DB 를 직접 조회하지 않는다. 반드시 해당 서비스의 <code>api.internal</code> 을 통한다.</li><li>서비스 간 Model 은 각자 <code>client.{대상}.model</code> 에 정의한다 (상대 서비스 jar 의존 금지). 여러 서비스가 공유하면 core.</li></ul><h3>B08. 설정 / 프로파일</h3><ul><li>프로파일: <code>local</code>, <code>develop</code>, <code>staging</code>, <code>product</code> 4개로 통일.</li><li>공통 설정은 Spring Cloud Config Server, 서비스 고유 값만 <code>application-{profile}.yaml</code>.</li><li>비밀값(DB 비밀번호 등)은 Config Server 암호화 또는 Vault / 환경변수. yaml 평문 금지.</li></ul><h3>B09. 테스트</h3><ul><li>테스트 종류와 커버리지는 <b>T01 ~ T05 (자동 검사)</b> 를 따른다.</li><li>테스트 메소드명은 한글 허용, <code>@DisplayName</code> 으로 시나리오 기술. given / when / then 구조.</li><li>저장소 / 통합 테스트는 Testcontainers 사용 (H2 대체 금지 - 운영 DB 와 문법 차이).</li><li>테스트끼리 순서나 데이터에 의존하지 않는다. 각 테스트가 자기 데이터를 만든다.</li><li>새 기능 PR 은 해당 컴포넌트의 테스트를 포함한다.</li></ul><h3>B10. 코드 스타일</h3><ul><li>들여쓰기 4 spaces, 한 줄 최대 140자, UTF-8, LF.</li><li>메소드는 한 화면(약 30줄)을 넘지 않는다. 넘는다면 컴포넌트로 분리 신호다.</li><li>매직넘버 / 매직문자열 금지 → core 의 상수 또는 코드 enum.</li><li>주석은 "왜" 를 쓴다. "무엇을" 은 이름으로 표현한다.</li><li>Stream 체인은 한 줄에 하나의 연산.</li></ul><h3>B11. Git / 리뷰</h3><ul><li>브랜치: <code>main</code>(운영) / <code>develop</code> / <code>feature/{이슈번호}-{요약}</code> / <code>hotfix/{이슈번호}</code></li><li>커밋 메시지: <code>[타입] 요약</code> — 타입: <code>feat</code>, <code>fix</code>, <code>refactor</code>, <code>test</code>, <code>docs</code>, <code>chore</code></li><li><code>@SuppressWarnings("msa:..")</code> 가 포함된 PR 은 아키텍트 승인 필수.</li></ul><h3>B12. 버전 관리</h3><ul><li>Spring Boot / Cloud / 플러그인 버전은 msa-convention 릴리스로만 올린다 (서비스별 임의 변경 금지).</li><li>core.jar 는 Semantic Versioning, 운영 배포는 SNAPSHOT 금지 (release 버전 사용).</li></ul></div></main>

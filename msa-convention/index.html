@@ -1,0 +1,324 @@
+<title>msa-convention 포트폴리오</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Malgun Gothic", "맑은 고딕", sans-serif; color: #1f2933; font-size: 10pt; line-height: 1.6; margin: 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 24pt; margin: 0 0 6px; letter-spacing: -0.5px; color: #102a43; }
+  h2 { font-size: 15pt; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #102a43; color: #102a43; }
+  h3 { font-size: 11.5pt; margin: 16px 0 6px; color: #243b53; }
+  p { margin: 4px 0 8px; }
+  .muted { color: #627d98; }
+  .accent { color: #2f6fde; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9pt; }
+  th, td { border: 1px solid #d9e2ec; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #f0f4f8; color: #243b53; font-weight: 700; }
+  td.id { font-family: Consolas, monospace; font-weight: 700; color: #2f6fde; white-space: nowrap; width: 44px; }
+  .diag td:nth-child(2) { white-space: nowrap; }
+  code, pre { font-family: Consolas, "D2Coding", monospace; }
+  code { background: #f0f4f8; padding: 0 4px; border-radius: 3px; font-size: 8.8pt; }
+  pre { background: #102a43; color: #e6edf3; padding: 9px 11px; border-radius: 6px; font-size: 7.9pt; line-height: 1.45; margin: 6px 0 10px; white-space: pre-wrap; }
+  pre .c { color: #8da2b8; }
+  pre .k { color: #ffb86b; }
+  pre .bad { color: #ff7b72; }
+  pre .ok { color: #7ee787; }
+  ul { margin: 4px 0 8px; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .cover { display: flex; flex-direction: column; justify-content: space-between; height: 262mm; }
+  .cover-top { margin-top: 40mm; }
+  .tag { display: inline-block; font-size: 8.5pt; padding: 2px 9px; border-radius: 10px; background: #e8f0fe; color: #2f6fde; margin: 0 4px 4px 0; font-weight: 700; }
+  .subtitle { font-size: 12.5pt; color: #486581; margin: 10px 0 24px; }
+  .meta { width: 100%; border: none; font-size: 10pt; }
+  .meta td { border: none; border-bottom: 1px solid #e4e7eb; padding: 7px 4px; }
+  .meta td:first-child { width: 90px; color: #627d98; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .card { border: 1px solid #d9e2ec; border-radius: 8px; padding: 10px 12px; background: #fff; }
+  .card h4 { margin: 0 0 4px; font-size: 10pt; color: #102a43; }
+  .card p { margin: 0; font-size: 9pt; color: #486581; }
+  .stat { text-align: center; border: 1px solid #d9e2ec; border-radius: 8px; padding: 12px 6px; }
+  .stat .num { font-size: 21pt; font-weight: 700; color: #2f6fde; line-height: 1.1; }
+  .stat .label { font-size: 8.8pt; color: #486581; margin-top: 4px; }
+  .callout { border-left: 4px solid #2f6fde; background: #f5f8ff; padding: 8px 12px; margin: 8px 0 12px; font-size: 9.4pt; }
+  .warn { border-left-color: #d64545; background: #fff5f5; }
+  svg text { font-family: "Malgun Gothic", sans-serif; }
+  .small { font-size: 8.6pt; }
+  .avoid { break-inside: avoid; }
+
+/* layout: 웹에서는 A4 페이지를 흰 시트 카드로 세로 배치 (문서형, 라이트 단일 테마) */
+:root { color-scheme: light; --ground: #eef2f6; --sheet: #ffffff; --line: #d9e2ec; --ink: #1f2933; }
+html, body { background: var(--ground); }
+body { color: var(--ink); font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 15px; }
+.web { max-width: 880px; margin: 0 auto; padding-block: 24px 48px;
+       padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.page, .cover { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px;
+                padding: 32px clamp(18px, 4vw, 44px); margin-bottom: 20px; min-width: 0; }
+.cover { height: auto; gap: 28px; }
+.cover .top, .cover-top { margin-top: 8px; }
+h2.newpage { margin-top: 30px; }
+pre { overflow-x: auto; }
+svg { max-width: 100%; height: auto; }
+@media (max-width: 640px) {
+  .grid, .grid3 { grid-template-columns: 1fr; }
+  table { display: block; overflow-x: auto; }
+  h1, .cover h1 { font-size: 26px; }
+}
+</style>
+<main class="web">
+
+<!-- ===================== 1. 표지 ===================== -->
+<section class="page cover">
+  <div class="cover-top">
+    <div><span class="tag">Spring Cloud MSA</span><span class="tag">Clean Architecture</span><span class="tag">Gradle Plugin</span><span class="tag">Code Generator</span></div>
+    <h1 style="margin-top:14px;">MSA 코드 컨벤션 &amp;<br>프로젝트 생성기 <span class="accent">msa-convention</span></h1>
+    <p class="subtitle">jar 하나로 <b>표준 구조의 MSA 프로젝트를 생성</b>하고,<br>컨벤션을 어기면 <b>빌드가 실패</b>하도록 만든 개발 표준화 도구</p>
+    <table class="meta">
+      <tr><td>기간</td><td>2026.12</td></tr>
+      <tr><td>역할</td><td>컨벤션 정의, 아키텍처 설계, 생성기 / Gradle 플러그인 / 규칙 엔진 개발 (1인)</td></tr>
+      <tr><td>기술</td><td>Java 17, Gradle 9.3 Plugin API, JavaParser 3.28, Spring Boot 4.2 / Spring Cloud 2026.0, Jib 3.5, JUnit 5, JaCoCo</td></tr>
+      <tr><td>산출물</td><td><code>msa-convention-1.0.0.jar</code> (생성기 + Gradle 플러그인), 코드 컨벤션 문서, 규칙 41종</td></tr>
+    </table>
+  </div>
+  <div class="grid3">
+    <div class="stat"><div class="num">41</div><div class="label">컨벤션 규칙<br>(자동 검사 29 · 리뷰 12)</div></div>
+    <div class="stat"><div class="num">1 jar</div><div class="label">프로젝트 생성기<br>+ 빌드 검사 플러그인</div></div>
+    <div class="stat"><div class="num">36건</div><div class="label">기존 서비스 코드에서<br>검출한 위반</div></div>
+  </div>
+</section>
+
+<!-- ===================== 2. 배경 / 목표 ===================== -->
+<section class="page">
+  <h2>1. 배경과 문제</h2>
+  <p>여러 팀이 Spring Cloud 기반 MSA 서비스를 각자 만들면서, 서비스마다 구조와 코딩 방식이 달라졌다. 문서로 된 컨벤션은 있었지만 <b>지켜지는지 확인할 방법이 없었다.</b></p>
+
+  <div class="grid">
+    <div class="card"><h4>구조가 서비스마다 다름</h4><p>패키지 구조와 계층 경계가 제각각이라 다른 팀 서비스를 읽을 때마다 구조부터 다시 파악해야 했다.</p></div>
+    <div class="card"><h4>읽을 수 없는 코드</h4><p><code>Map&lt;String,Object&gt;</code>로 데이터를 주고받고, if/else 안에 비즈니스 로직을 넣고, private 메소드가 깊게 중첩되어 있었다.</p></div>
+    <div class="card"><h4>공통 코드 중복</h4><p>서비스마다 같은 <code>@Configuration</code>, Util 클래스, 공통 코드 enum을 복사해 사용했다.</p></div>
+    <div class="card"><h4>빌드 · 배포 방식 혼재</h4><p>Maven과 Gradle 파일이 함께 있었고, Dockerfile과 Jib이 섞여 있었다. 빌드 스크립트에 레지스트리 인증정보가 평문으로 들어 있었다.</p></div>
+  </div>
+
+  <h3>기존 서비스 코드 진단 (msa-convention 규칙으로 검사)</h3>
+  <table class="diag">
+    <tr><th style="width:80px">규칙</th><th style="width:48px;white-space:nowrap">검출</th><th>내용</th></tr>
+    <tr><td class="id">A11</td><td>28건</td><td>와일드카드 import (<code>org.springframework.web.bind.annotation.*</code>, <code>lombok.*</code>)</td></tr>
+    <tr><td class="id">R00</td><td>6건</td><td>core.jar에 있어야 할 <code>kr.tenbyten.core.code / constant</code>를 서비스가 직접 보유</td></tr>
+    <tr><td class="id">R05</td><td>1건</td><td>QueryDSL 조건을 private 메소드로 구현</td></tr>
+    <tr><td class="id">A12</td><td>1건</td><td><code>return null</code></td></tr>
+    <tr><td class="id">R08 · S01</td><td>추가</td><td>프로젝트 루트의 <code>pom.xml</code>, <code>mvnw</code>, <code>.mvn/</code>와 <code>build.gradle</code>의 평문 비밀번호 (프로젝트 규칙으로 검출되는 대상)</td></tr>
+  </table>
+
+  <h2 style="margin-top:18px;">2. 목표</h2>
+  <ul>
+    <li><b>같은 구조:</b> 모든 서비스를 같은 생성기로 만들어 패키지 구조, 빌드 스크립트, 라이브러리 버전을 처음부터 통일한다.</li>
+    <li><b>강제되는 컨벤션:</b> 컨벤션을 문서로 두는 데서 끝내지 않고, 위반하면 <b>컴파일과 이미지 push가 막히도록</b> 빌드에 넣는다.</li>
+    <li><b>클린 아키텍처 · SRP:</b> Service는 조합만 하고, 기능 하나는 클래스 하나가 맡는다. 분기는 interface + 구현체 List로 처리한다.</li>
+    <li><b>테스트도 컨벤션:</b> 계층마다 테스트 형태를 정하고(service 목업, controller <code>@SpringBootTest</code>, Repository slice, 컴포넌트 단위) 커버리지 90% 미만이면 빌드를 실패시킨다.</li>
+    <li><b>배포 표준:</b> Gradle 빌드, Jib 이미지 빌드, 개발 이미지는 사내 Docker Registry로, 운영 이미지는 Harbor로 보내고, 공통 코드는 Nexus의 core.jar로 관리한다.</li>
+  </ul>
+</section>
+
+<!-- ===================== 3. 아키텍처 ===================== -->
+<section class="page">
+  <h2>3. 솔루션 아키텍처 — jar 하나에 두 가지 역할</h2>
+  <p>같은 jar를 <code>java -jar</code>로 실행하면 <b>프로젝트 생성기</b>로 동작하고, Gradle <code>buildscript</code> classpath에 넣으면 <b>컨벤션 검사 플러그인</b>으로 동작한다. 생성기는 자기 자신을 새 프로젝트의 <code>gradle/plugins/</code>에 복사하므로, 생성된 프로젝트는 바로 검사를 받는다.</p>
+
+  <svg viewBox="0 0 720 360" width="100%" xmlns="http://www.w3.org/2000/svg" class="avoid">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#486581"/></marker>
+    </defs>
+    <!-- jar -->
+    <rect x="10" y="20" width="200" height="150" rx="10" fill="#e8f0fe" stroke="#2f6fde" stroke-width="1.5"/>
+    <text x="110" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#102a43">msa-convention.jar</text>
+    <rect x="25" y="58" width="170" height="44" rx="6" fill="#fff" stroke="#9fb3c8"/>
+    <text x="110" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#243b53">Generator (CLI)</text>
+    <text x="110" y="93" text-anchor="middle" font-size="9.5" fill="#627d98">Main-Class · Scaffold List</text>
+    <rect x="25" y="112" width="170" height="44" rx="6" fill="#fff" stroke="#9fb3c8"/>
+    <text x="110" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#243b53">Gradle Plugin</text>
+    <text x="110" y="147" text-anchor="middle" font-size="9.5" fill="#627d98">msaConventionCheck · Rule Engine</text>
+
+    <!-- generated project -->
+    <rect x="270" y="20" width="200" height="150" rx="10" fill="#fff" stroke="#9fb3c8" stroke-width="1.5"/>
+    <text x="370" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#102a43">생성된 서비스</text>
+    <text x="285" y="68" font-size="10" fill="#334e68">· 표준 패키지 + package-info</text>
+    <text x="285" y="86" font-size="10" fill="#334e68">· build.gradle (Boot/Cloud/Jib)</text>
+    <text x="285" y="104" font-size="10" fill="#334e68">· core.jar (com.terrordrop:core)</text>
+    <text x="285" y="122" font-size="10" fill="#334e68">· Gradle Wrapper 9.3</text>
+    <text x="285" y="140" font-size="10" fill="#334e68">· docs/CODE_CONVENTION.md</text>
+    <text x="285" y="158" font-size="10" fill="#334e68">· gradle/plugins/*.jar (자기 복사)</text>
+
+    <line x1="210" y1="80" x2="268" y2="80" stroke="#486581" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="239" y="72" text-anchor="middle" font-size="9" fill="#486581">java -jar</text>
+    <text x="239" y="98" text-anchor="middle" font-size="9" fill="#486581">new</text>
+
+    <!-- build -->
+    <rect x="530" y="20" width="180" height="150" rx="10" fill="#fff" stroke="#9fb3c8" stroke-width="1.5"/>
+    <text x="620" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#102a43">./gradlew build</text>
+    <rect x="545" y="58" width="150" height="30" rx="5" fill="#f0f4f8" stroke="#bcccdc"/>
+    <text x="620" y="78" text-anchor="middle" font-size="10" fill="#243b53">compileJava · check · jib*</text>
+    <line x1="620" y1="88" x2="620" y2="108" stroke="#486581" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="628" y="102" font-size="8.5" fill="#627d98">dependsOn</text>
+    <rect x="545" y="110" width="150" height="44" rx="5" fill="#e8f0fe" stroke="#2f6fde"/>
+    <text x="620" y="129" text-anchor="middle" font-size="10.5" font-weight="700" fill="#102a43">msaConventionCheck</text>
+    <text x="620" y="145" text-anchor="middle" font-size="9" fill="#486581">소스 20 · 프로젝트 4 · 테스트 4규칙</text>
+    <line x1="470" y1="95" x2="528" y2="95" stroke="#486581" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="195" y1="134" x2="250" y2="134" stroke="#2f6fde" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <path d="M250,134 L250,190 L620,190 L620,156" fill="none" stroke="#2f6fde" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+    <text x="420" y="184" text-anchor="middle" font-size="9" fill="#2f6fde">apply plugin: 'kr.tenbyten.msa-convention'</text>
+
+    <!-- outcomes -->
+    <rect x="300" y="225" width="190" height="56" rx="8" fill="#fff5f5" stroke="#d64545"/>
+    <text x="395" y="248" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9b1c1c">위반 1건 이상</text>
+    <text x="395" y="266" text-anchor="middle" font-size="9.5" fill="#9b1c1c">BUILD FAILED + report.txt</text>
+    <rect x="520" y="225" width="190" height="56" rx="8" fill="#effcf6" stroke="#2f9e6b"/>
+    <text x="615" y="248" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14613f">통과</text>
+    <text x="615" y="266" text-anchor="middle" font-size="9.5" fill="#14613f">컴파일 → bootJar → jib</text>
+    <path d="M590,170 L590,205 L395,205 L395,223" fill="none" stroke="#486581" stroke-width="1.3" marker-end="url(#arrow)"/>
+    <line x1="640" y1="170" x2="640" y2="223" stroke="#486581" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+    <!-- registries -->
+    <rect x="430" y="305" width="135" height="44" rx="6" fill="#fff" stroke="#9fb3c8"/>
+    <text x="497" y="324" text-anchor="middle" font-size="10" font-weight="700" fill="#243b53">사내 Docker Registry</text>
+    <text x="497" y="340" text-anchor="middle" font-size="9" fill="#627d98">local · develop · staging</text>
+    <rect x="580" y="305" width="130" height="44" rx="6" fill="#fff" stroke="#9fb3c8"/>
+    <text x="645" y="324" text-anchor="middle" font-size="10" font-weight="700" fill="#243b53">Harbor</text>
+    <text x="645" y="340" text-anchor="middle" font-size="9" fill="#627d98">product (운영)</text>
+    <path d="M600,281 L600,293 L497,293 L497,303" fill="none" stroke="#486581" stroke-width="1.2" marker-end="url(#arrow)"/>
+    <line x1="645" y1="281" x2="645" y2="303" stroke="#486581" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+    <!-- nexus -->
+    <rect x="10" y="225" width="250" height="56" rx="8" fill="#fff" stroke="#9fb3c8"/>
+    <text x="135" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#243b53">Nexus</text>
+    <text x="135" y="266" text-anchor="middle" font-size="9.5" fill="#627d98">com.terrordrop:core · msa-convention 배포</text>
+    <path d="M260,253 L280,253 L280,172" fill="none" stroke="#486581" stroke-width="1.2" marker-end="url(#arrow)"/>
+  </svg>
+
+  <h3>모듈 구성</h3>
+  <table>
+    <tr><th style="width:110px">패키지</th><th>역할</th></tr>
+    <tr><td><code>cli</code></td><td><code>new</code> / <code>rules</code> / <code>version</code> / <code>help</code> 명령. 옵션은 enum + <code>BiConsumer</code>로 정의해 분기문 없이 파싱</td></tr>
+    <tr><td><code>generator</code></td><td><code>ProjectScaffold</code> 구현체 6종(빌드스크립트, Wrapper, 플러그인 jar, 소스트리, 리소스, 문서)을 List로 조합. 템플릿 토큰은 enum + <code>Function</code></td></tr>
+    <tr><td><code>plugin</code></td><td>Extension(<code>msaConvention { }</code>), 검사 Task, <code>targetImage(profile)</code>로 프로파일별 레지스트리 결정, JaCoCo 커버리지 게이트(<code>CoverageConfigurer</code>)</td></tr>
+    <tr><td><code>inspector</code></td><td>JavaParser로 소스 AST 파싱 → 규칙 실행 → 리포트</td></tr>
+    <tr><td><code>rule</code></td><td><code>Source</code> / <code>Project</code> / <code>TestConventionRule</code> 구현체 29종. 규칙 추가는 구현체 1개 + Catalog 등록</td></tr>
+  </table>
+</section>
+
+<!-- ===================== 4. 컨벤션 ===================== -->
+<section class="page">
+  <h2>4. 코드 컨벤션 (빌드 시 자동 검사)</h2>
+  <table class="small">
+    <tr><th>ID</th><th>규칙</th><th>검사 방식</th></tr>
+    <tr><td class="id">R00</td><td>표준 패키지 구조 (controller / converter / persistence / queue / service / client), core 패키지 금지</td><td>패키지 정규식 화이트리스트</td></tr>
+    <tr><td class="id">R01</td><td>비즈니스 로직에서 Map 금지 → 내용이 보이는 Model</td><td>Map 계열 타입, <code>toMap/groupingBy</code> 호출</td></tr>
+    <tr><td class="id">R02</td><td>데이터 객체는 <code>Model</code> 접미사, model 패키지에 위치</td><td>Dto/VO 접미사, 패키지-접미사 일치</td></tr>
+    <tr><td class="id">R03</td><td>공통 Configuration/Model은 core.jar — 서비스 내 <code>@Configuration</code> 금지, <code>build.gradle</code>에 Nexus 저장소 + <code>com.terrordrop:core</code> 선언 필수 (인증정보는 환경변수)</td><td>어노테이션 · Gradle 의존성</td></tr>
+    <tr><td class="id">R04</td><td>if/else · switch · 삼항 내부에서 비즈니스 로직 호출 금지 → interface + 구현체 List</td><td>빈 내부 분기 블록의 주입 빈/자기 메소드 호출</td></tr>
+    <tr><td class="id">R05</td><td>private 메소드 금지 → 함수형 인터페이스 지역변수 / 컴포넌트</td><td>private 메소드 선언</td></tr>
+    <tr><td class="id">R06</td><td>Service는 dao·validator·executor·delegator·generator의 조합만</td><td>Repository 직접 주입, 반복문, 구문 수 &gt; 10</td></tr>
+    <tr><td class="id">R07</td><td>Util/Helper 클래스 금지 → apache commons 등</td><td>이름 · 정적 메소드만 가진 클래스</td></tr>
+    <tr><td class="id">R08</td><td>Gradle만 사용 (Maven 금지), Dockerfile 금지 → Jib</td><td>루트 파일 · 플러그인 적용 여부</td></tr>
+    <tr><td class="id">R09</td><td>개발 이미지는 사내 Registry, 운영 이미지는 Harbor</td><td><code>jib.to.image</code> vs <code>-Pprofile</code></td></tr>
+    <tr><td class="id">S01</td><td>빌드 스크립트 / gradle.properties 인증정보 하드코딩 금지</td><td>정규식 (보간식 제외)</td></tr>
+    <tr><td class="id">A01</td><td>필드/세터 주입 금지 → final + 생성자 주입</td><td><code>@Autowired/@Inject/@Value</code> 필드</td></tr>
+    <tr><td class="id">A02</td><td>계층 의존 방향: controller → service → 컴포넌트 → persistence/client</td><td>계층별 금지 import 정규식</td></tr>
+    <tr><td class="id">A03</td><td>Entity를 controller/model/client/queue에 노출 금지</td><td>entity · jakarta.persistence import</td></tr>
+    <tr><td class="id">A04~A06</td><td>System.out / printStackTrace 금지, @Transactional은 service 계층만, 빈 catch 금지</td><td>AST 호출 · 어노테이션 · catch 블록</td></tr>
+    <tr><td class="id">A07~A09</td><td>응답은 <code>ResultResponse&lt;T&gt;</code>, Optional은 반환형만, <code>@FeignClient</code>는 client.*.service</td><td>반환 타입 · 파라미터 · 패키지</td></tr>
+    <tr><td class="id">A10~A12</td><td>파라미터 4개 이하, 와일드카드 import 금지, <code>return null</code> 금지</td><td>AST</td></tr>
+    <tr><td class="id">T01</td><td>라인 / 브랜치 테스트 커버리지 90% 이상, 테스트가 없으면 실패</td><td>JaCoCo verification</td></tr>
+    <tr><td class="id">T02~T05</td><td>service는 Mockito 목업, controller는 <code>@SpringBootTest</code> 전체 빈 통합 테스트(<code>@MockBean</code> 금지), Repository는 <code>@DataJpaTest</code> slice, 컴포넌트는 단위 테스트</td><td>테스트 클래스 AST</td></tr>
+  </table>
+  <div class="callout">불가피한 예외는 <code>@SuppressWarnings("msa:R05")</code>처럼 <b>코드에 보이게</b> 표시해야 하고, 빌드 로그에 경고로 집계되어 리뷰 대상이 된다. 설정 파일로 규칙을 끄는 방법은 일부러 만들지 않았다.</div>
+  <p class="small muted">이 외에 명명 규칙, REST URL, Model/Entity 작성, 예외 처리, 로깅·개인정보, MSA 통신(멱등성, Circuit Breaker), 테스트 작성법, Git 컨벤션 12종(B01~B12)은 코드리뷰 항목으로 문서에 정의했다.</p>
+</section>
+
+<!-- ===================== 5. 설계 포인트 ===================== -->
+<section class="page">
+  <h2>5. 핵심 설계 — 분기문을 interface + List로</h2>
+  <p>분기마다 호출되는 비즈니스 로직은 "데이터만 다르고 형태는 같다"는 원칙을 컨벤션의 중심에 두었다. 형태가 같다면 interface로 추상화할 수 있다.</p>
+<pre><span class="bad">// ❌ Before — 분기마다 비즈니스 로직 (R04 위반으로 빌드 실패)</span>
+<span class="k">if</span> (type == TICKET) { ticketRegister.register(model); }
+<span class="k">else if</span> (type == TRAVEL) { travelRegister.register(model); }
+<span class="k">else</span> { normalRegister.register(model); }
+
+<span class="ok">// ✅ After — 기능 interface + 구현체 List + delegator</span>
+<span class="k">public interface</span> ProductRegisterExecutor {
+    <span class="k">boolean</span> supports(ProductType productType);
+    ProductModel execute(ProductRegisterModel model);
+}
+
+<span class="k">@Component @RequiredArgsConstructor</span>
+<span class="k">public class</span> ProductRegisterDelegator {
+    <span class="k">private final</span> List&lt;ProductRegisterExecutor&gt; productRegisterExecutors;
+
+    <span class="k">public</span> ProductModel delegate(ProductRegisterModel model) {
+        <span class="k">return</span> productRegisterExecutors.stream()
+                .filter(executor -&gt; executor.supports(model.getType()))
+                .findFirst()
+                .orElseThrow(() -&gt; <span class="k">new</span> UnsupportedProductTypeException(model.getType()))
+                .execute(model);
+    }
+}</pre>
+
+  <h3>Service = 조회 → 검증 → 처리 → 후가공의 조합</h3>
+<pre><span class="k">@Transactional</span>
+<span class="k">public</span> ProductResponseModel registerProduct(ProductRegisterModel model) {
+    BrandModel brand = productDao.getBrand(model.getBrandId());                       <span class="c">// 조회   (dao)</span>
+    productRegisterValidators.forEach(validator -&gt; validator.validate(model, brand)); <span class="c">// 검증   (validator List)</span>
+    ProductModel registered = productRegisterDelegator.delegate(model);               <span class="c">// 처리   (delegator → executor)</span>
+    <span class="k">return</span> productResponseGenerator.generate(registered, brand);                      <span class="c">// 후가공 (generator)</span>
+}</pre>
+
+  <h3>도구 자체도 같은 원칙으로 작성</h3>
+  <div class="grid">
+    <div class="card"><h4>규칙 엔진</h4><p>규칙마다 구현체 1개를 두고 <code>ConventionRuleCatalog</code>의 List에 등록한다. 검사기는 List를 순회만 한다.</p></div>
+    <div class="card"><h4>생성기</h4><p><code>ProjectScaffold</code> 구현체 6개를 조합한다. 플러그인을 가져오는 방식(local/nexus)은 enum이 자신의 동작(<code>Function</code>)을 가지게 해서 분기를 없앴다.</p></div>
+    <div class="card"><h4>Map 없는 템플릿 치환</h4><p>템플릿 변수를 Map 대신 <code>TemplateToken</code> enum + <code>Function&lt;Context,String&gt;</code>으로 정의해 어떤 값이 들어가는지 코드만 보고 알 수 있다.</p></div>
+    <div class="card"><h4>플러그인 독립성</h4><p>Jib에 컴파일 의존성을 두지 않고 <code>jib.to.image</code>를 리플렉션으로 읽는다. JavaParser는 jar 안에 넣어 jar 하나만 복사해도 동작한다.</p></div>
+  </div>
+</section>
+
+<!-- ===================== 6. 검증 / 회고 ===================== -->
+<section class="page">
+  <h2>6. 검증 결과</h2>
+  <div class="grid3" style="margin-bottom:12px;">
+    <div class="stat"><div class="num">18 / 18</div><div class="label">단위 테스트 통과<br>(JUnit 5)</div></div>
+    <div class="stat"><div class="num">18 / 18</div><div class="label">일부러 넣은 위반<br>전부 검출 → 빌드 실패</div></div>
+    <div class="stat"><div class="num">BUILD<br>SUCCESS</div><div class="label">생성 직후 프로젝트<br>Spring Boot 4.2.0</div></div>
+  </div>
+  <table class="small">
+    <tr><th style="width:150px">시나리오</th><th>결과</th></tr>
+    <tr><td>프로젝트 생성</td><td><code>java -jar msa-convention-1.0.0.jar new --name product-service --domain product</code> → 표준 패키지 21개, build.gradle, Wrapper, yaml 5종, 컨벤션 문서 생성</td></tr>
+    <tr><td>생성 직후 빌드</td><td><code>msaConventionCheck</code> 통과 → compileJava → bootJar 성공</td></tr>
+    <tr><td>컨벤션 준수 코드 추가</td><td>Executor interface + 구현체 + Delegator + Service 조합 → 통과</td></tr>
+    <tr><td>위반 코드 추가</td><td>Map, 분기 내 빈 호출, private 메소드, <code>@Autowired</code> 필드, System.out, return null, ProductDto, <code>@Configuration</code>, PriceUtils, Dockerfile, pom.xml, 평문 비밀번호, 외부 레지스트리 → <b>18건 검출, BUILD FAILED</b></td></tr>
+    <tr><td>테스트 · 커버리지</td><td>테스트 누락 <b>4건 검출</b>(T02·T03·T05), 커버리지 78% &lt; 90% → 실패, 테스트 없음 → <code>[T01]</code> 실패, 작성 후 라인 100% 통과</td></tr>
+    <tr><td>기존 서비스 코드</td><td>레퍼런스 product-service 소스 → <b>36건 검출</b> (A11 28, R00 6, R05 1, A12 1)</td></tr>
+  </table>
+<pre><span class="c">&gt; Task :msaConventionCheck FAILED</span>
+MSA 코드 컨벤션 위반 18건 - 빌드 실패
+<span class="bad">[R04]</span> service/LegacyProductService.java:19 - 분기문 내부의 비즈니스 로직 호출(ticketExecutor.execute) - interface 로 추상화하고 구현체 List 에서 supports(..) 로 선택하라
+<span class="bad">[R09]</span> build.gradle - profile 'local' 의 이미지는 docker-registry-url 로 push 해야 한다
+<span class="bad">[S01]</span> gradle.properties:19 - 인증정보 하드코딩 금지 - ~/.gradle/gradle.properties 또는 환경변수로 주입하라</pre>
+
+  <h2 style="margin-top:16px;">7. 회고와 다음 단계</h2>
+  <h3>배운 점</h3>
+  <ul>
+    <li>컨벤션은 문서보다 <b>빌드가 거부할 때</b> 지켜진다. 그래서 위반 메시지에 "무엇이 틀렸는지"뿐 아니라 "어떻게 고치는지"를 함께 적었다.</li>
+    <li>오탐이 많으면 개발자가 규칙을 우회하기 시작한다. 그래서 R04는 조건식과 가드절을 허용하고, 분기 <b>내부</b>에서 빈을 호출할 때만 잡도록 범위를 좁혔다.</li>
+    <li>"규칙 = interface 구현체" 구조라서 새 규칙을 추가할 때 기존 코드를 고칠 필요가 없었다. 이 도구 자체가 컨벤션 R04의 예시가 되었다.</li>
+  </ul>
+  <h3>다음 단계</h3>
+  <ul>
+    <li>ArchUnit 기반 바이트코드 검사를 더해 타입 해석이 필요한 규칙(실제 Map 반환 타입 추론 등)의 정확도를 높인다.</li>
+    <li>core.jar를 Spring Boot 4 / Jakarta로 마이그레이션하고 msa-convention과 버전 라인을 맞춘다.</li>
+    <li>PR 리포트 코멘트와 IntelliJ 인스펙션으로 리뷰·작성 시점에 피드백을 주고, 서비스별 위반 추이를 대시보드로 만든다.</li>
+  </ul>
+</section>
+
+</main>

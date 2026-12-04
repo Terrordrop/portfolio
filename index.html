@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<style>
+  :root { --bg:#f7f7f5; --panel:#fff; --line:#e4e4e0; --text:#1d1d1b; --muted:#6b6b66; --accent:#2f5bd3; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161615; --panel:#1f1f1e; --line:#33332f; --text:#ececea; --muted:#9a9a94; --accent:#7d9cf0; } }
+  body { margin:0; font:15px/1.6 system-ui, "Malgun Gothic", "Noto Sans KR", sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:760px; margin:0 auto; padding:56px 24px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0 0 32px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:14px 0; }
+  .card h2 { font-size:17px; margin:0 0 4px; }
+  .card p { margin:0 0 10px; color:var(--muted); font-size:14px; }
+  a { color:var(--accent); text-decoration:none; font-weight:600; margin-right:14px; }
+  a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Portfolio</h1>
+  <p class="sub">소스 코드는 비공개 저장소에 있고, 여기에는 포트폴리오 문서만 공개합니다.</p>
+
+  <div class="card">
+    <h2>java-coder-agent</h2>
+    <p>사내 자바 컨벤션을 QLoRA 로 학습한 로컬 코딩 에이전트 — vLLM 추론, FastAPI 웹 화면, IntelliJ 플러그인</p>
+    <a href="java-coder-agent/index.html">웹 페이지</a><a href="java-coder-agent/portfolio.pdf">PDF</a>
+  </div>
+
+  <div class="card">
+    <h2>msa-convention</h2>
+    <p>Spring Cloud MSA 프로젝트 생성기 + 코드 컨벤션 검사 Gradle 플러그인</p>
+    <a href="msa-convention/index.html">웹 페이지</a><a href="msa-convention/portfolio.pdf">PDF</a>
+  </div>
+
+  <div class="card">
+    <h2>MSA 자바 코드 컨벤션</h2>
+    <p>msa-convention 이 빌드 시 검사하는 코드 컨벤션 문서</p>
+    <a href="msa-convention/code-convention.html">웹 페이지</a><a href="msa-convention/code-convention.pdf">PDF</a>
+  </div>
+</main>
+</body>
+</html>

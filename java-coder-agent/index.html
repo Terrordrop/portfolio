@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+<title>java-coder-agent 포트폴리오</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Malgun Gothic", "맑은 고딕", sans-serif; color: #1f2933; font-size: 10pt; line-height: 1.6; margin: 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 24pt; margin: 0 0 6px; letter-spacing: -0.5px; color: #102a43; }
+  h2 { font-size: 15pt; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #102a43; color: #102a43; }
+  h3 { font-size: 11.5pt; margin: 16px 0 6px; color: #243b53; }
+  p { margin: 4px 0 8px; }
+  .muted { color: #627d98; }
+  .accent { color: #2f6fde; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9pt; }
+  th, td { border: 1px solid #d9e2ec; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #f0f4f8; color: #243b53; font-weight: 700; }
+  td.num, th.num { text-align: center; white-space: nowrap; }
+  td.win { color: #1f8a4c; font-weight: 700; }
+  td.lose { color: #c0392b; }
+  code, pre { font-family: Consolas, "D2Coding", monospace; }
+  code { background: #f0f4f8; padding: 0 4px; border-radius: 3px; font-size: 8.8pt; }
+  pre { background: #102a43; color: #e6edf3; padding: 9px 11px; border-radius: 6px; font-size: 7.9pt; line-height: 1.45; margin: 6px 0 10px; white-space: pre-wrap; }
+  pre .c { color: #8da2b8; }
+  pre .bad { color: #ff7b72; }
+  pre .ok { color: #7ee787; }
+  ul { margin: 4px 0 8px; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .cover { display: flex; flex-direction: column; justify-content: space-between; height: 262mm; }
+  .cover-top { margin-top: 36mm; }
+  .tag { display: inline-block; font-size: 8.5pt; padding: 2px 9px; border-radius: 10px; background: #e8f0fe; color: #2f6fde; margin: 0 4px 4px 0; font-weight: 700; }
+  .subtitle { font-size: 12.5pt; color: #486581; margin: 10px 0 24px; }
+  .meta { width: 100%; border: none; font-size: 10pt; }
+  .meta td { border: none; border-bottom: 1px solid #e4e7eb; padding: 7px 4px; }
+  .meta td:first-child { width: 90px; color: #627d98; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .card { border: 1px solid #d9e2ec; border-radius: 8px; padding: 10px 12px; background: #fff; }
+  .card h4 { margin: 0 0 4px; font-size: 10pt; color: #102a43; }
+  .card p { margin: 0; font-size: 9pt; color: #486581; }
+  .stat { text-align: center; border: 1px solid #d9e2ec; border-radius: 8px; padding: 12px 6px; }
+  .stat .num { font-size: 21pt; font-weight: 700; color: #2f6fde; line-height: 1.1; }
+  .stat .label { font-size: 8.8pt; color: #486581; margin-top: 4px; }
+  .callout { border-left: 4px solid #2f6fde; background: #f5f8ff; padding: 8px 12px; margin: 8px 0 12px; font-size: 9.4pt; }
+  .warn { border-left-color: #d64545; background: #fff5f5; }
+  svg text { font-family: "Malgun Gothic", sans-serif; }
+  .small { font-size: 8.6pt; }
+  .avoid { break-inside: avoid; }
+
+/* VOICE work: 채용 담당자와 개발 리더가 읽는 프로젝트 문서
+   IDEA PDF 포트폴리오의 A4 시트를 웹에서 한 장씩 넘겨 보는 문서철
+   PICTURE 아키텍처 다이어그램(3장)과 결과 표, 표지의 핵심 수치 3개
+   COLOUR 회청 바탕 #eef2f6 위 흰 시트, 남색 #102a43 글자, 파랑 #2f6fde 강조 (PDF 와 동일, 라이트 고정)
+   TYPE Noto Sans KR 700 + Noto Sans KR / Consolas
+   LAYOUT 880px 시트 세로 배치, 위에 섹션 링크 한 줄, 600px 이하에서 카드·표 1열 */
+:root { color-scheme: light; --ground: #eef2f6; --sheet: #ffffff; --line: #d9e2ec; --ink: #1f2933; }
+html, body { background: var(--ground); }
+html { scroll-padding-top: 64px; }
+body { color: var(--ink); font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 15px; overflow-x: clip; }
+* { min-width: 0; }
+.web { max-width: 880px; margin: 0 auto; padding-block: 16px 48px;
+       padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.toc { display: flex; gap: 6px; overflow-x: auto; padding: 8px 2px 12px; scrollbar-width: thin; }
+.toc a { flex: none; font-size: 13px; color: #243b53; text-decoration: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--sheet); }
+.toc a:hover, .toc a:focus-visible { border-color: #2f6fde; color: #2f6fde; outline: none; }
+@media (min-width: 900px) { .toc { position: sticky; top: 0; z-index: 2; background: var(--ground); } }
+.page, .cover { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px;
+                padding: 32px clamp(18px, 4vw, 44px); margin-bottom: 20px; }
+.cover { height: auto; gap: 28px; }
+.cover-top { margin-top: 8px; }
+.tw { overflow-x: auto; margin: 6px 0 10px; }
+.tw > table { margin: 0; }
+pre { overflow-x: auto; }
+code { overflow-wrap: anywhere; }
+svg { max-width: 100%; height: auto; }
+.grid > table { margin: 0; }
+@media (max-width: 640px) {
+  .grid, .grid3 { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 26px; }
+  h2 { font-size: 19px; }
+  .meta td:first-child { width: 72px; }
+  table { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="web">
+<nav class="toc" aria-label="섹션"><a href="#cover">표지</a><a href="#background">배경·목표</a><a href="#architecture">아키텍처</a><a href="#training">학습 데이터</a><a href="#agent">에이전트</a><a href="#results">검증·IntelliJ</a><a href="#learning">학습 루프·회고</a></nav>
+
+<!-- ===================== 표지 ===================== -->
+<section class="page cover" id="cover">
+  <div class="cover-top">
+    <div><span class="tag">Local LLM</span><span class="tag">QLoRA Fine-tuning</span><span class="tag">vLLM</span><span class="tag">Coding Agent</span><span class="tag">IntelliJ Plugin</span></div>
+    <h1 style="margin-top:14px;">사내 자바 컨벤션을 학습한<br>로컬 코딩 에이전트 <span class="accent">java-coder-agent</span></h1>
+    <p class="subtitle">사내 MSA 코드 컨벤션을 <b>로컬 GPU 에서 학습</b>시키고,<br><b>리포지토리 전체를 수정</b>하는 에이전트를 웹과 IntelliJ 에서 쓰도록 만든 개발 도구</p>
+    <table class="meta">
+      <tr><td>기간</td><td>2026.12</td></tr>
+      <tr><td>역할</td><td>학습 데이터 설계, QLoRA 학습 파이프라인, vLLM 서빙, 에이전트 서버 / 웹 UI / IntelliJ 플러그인 개발 (1인)</td></tr>
+      <tr><td>기술</td><td>Qwen2.5-Coder-7B-Instruct, PyTorch 2.15 (CUDA 13), Transformers 5.26, TRL 1.19, PEFT 0.22, bitsandbytes 0.50, vLLM 0.34, FastAPI, IntelliJ Platform SDK (2026.3) + Gradle Plugin 2.20, WSL2</td></tr>
+      <tr><td>하드웨어</td><td>GPU0 RTX 5070 Ti 16GB (학습) · GPU1 RTX 3060 12GB (추론) — 역할을 GPU 별로 분리해 학습 중에도 서비스 유지</td></tr>
+      <tr><td>산출물</td><td>QLoRA 어댑터, 학습 데이터 생성기, 에이전트 서버(웹 UI 포함), IntelliJ 플러그인 <code>java-coder-intellij-0.1.0.zip</code></td></tr>
+    </table>
+  </div>
+  <div class="grid3">
+    <div class="stat"><div class="num">48→100%</div><div class="label">학습에 없던 도메인 문제<br>컨벤션 준수 채점 (base→LoRA 2차)</div></div>
+    <div class="stat"><div class="num">25분</div><div class="label">7B QLoRA 학습<br>(RTX 5070 Ti, 3 epoch)</div></div>
+    <div class="stat"><div class="num">0초</div><div class="label">재학습 후 서비스 중단 없이<br>LoRA 핫 리로드</div></div>
+  </div>
+</section>
+
+<!-- ===================== 1. 배경 / 목표 ===================== -->
+<section class="page" id="background">
+  <h2>1. 배경과 문제</h2>
+  <p>앞선 프로젝트(<b>msa-convention</b>)에서 사내 MSA 코드 컨벤션 41개 규칙을 정의하고, 위반 시 빌드가 실패하도록 만들었다.
+     빌드 실패로 <b>위반을 찾는 것</b>은 해결됐지만, <b>고치는 일</b>은 여전히 사람이 해야 했다.</p>
+  <div class="grid avoid">
+    <div class="card"><h4>범용 AI 도구는 우리 규칙을 모른다</h4><p>분기문을 interface + List 로 바꾸는 R04, Service 는 조합만 하는 R06 같은 사내 규칙과 반대되는 코드(Util 클래스, Map 반환, 필드 주입)를 자주 제안한다.</p></div>
+    <div class="card"><h4>사내 코드를 외부로 보낼 수 없다</h4><p>소스 코드가 외부 API 로 나가는 것은 보안 정책상 어렵다. 모델이 사내 PC 안에서 돌아야 한다.</p></div>
+    <div class="card"><h4>파일 하나가 아니라 리포지토리 단위</h4><p>R04 하나를 고치려면 interface, 구현체 여러 개, Delegator 를 새로 만들고 Service 와 import 를 바꿔야 한다.</p></div>
+    <div class="card"><h4>컨벤션은 계속 바뀐다</h4><p>리뷰에서 새 규칙이 생길 때마다 개발자가 직접 예제를 넣어 모델을 다시 가르칠 수 있어야 한다.</p></div>
+  </div>
+
+  <h2 style="margin-top:18px;">2. 목표</h2>
+  <div class="tw"><table>
+    <thead><tr><th style="width:28%">목표</th><th>구현</th></tr></thead>
+    <tbody>
+      <tr><td><b>컨벤션을 아는 모델</b></td><td>컨벤션 문서에서 학습 데이터를 자동 생성 → Qwen2.5-Coder-7B 에 QLoRA 학습 (GPU0)</td></tr>
+      <tr><td><b>완전 로컬</b></td><td>vLLM 으로 4bit AWQ 모델 + LoRA 를 RTX 3060 12GB 에 서빙 (GPU1), 32k 컨텍스트</td></tr>
+      <tr><td><b>리포지토리 전체 수정</b></td><td>파일 검색 / 읽기 / 부분 교체 / 생성 도구를 가진 에이전트 루프, 변경은 diff 확인 후 적용</td></tr>
+      <tr><td><b>개발 환경 연동</b></td><td>웹 질의 화면 + IntelliJ 플러그인 (툴 윈도우, 우클릭 메뉴, IntelliJ diff 뷰어)</td></tr>
+      <tr><td><b>계속 배우는 구조</b></td><td>화면에서 Before → After + 이유 등록 → 즉시 프롬프트 반영 → 버튼 한 번으로 재학습 → 무중단 LoRA 교체</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ===================== 3. 아키텍처 ===================== -->
+<section class="page" id="architecture">
+  <h2>3. 아키텍처 — GPU 두 장에 학습과 추론을 분리</h2>
+  <svg viewBox="0 0 720 380" width="100%" xmlns="http://www.w3.org/2000/svg" class="avoid">
+    <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#486581"/></marker></defs>
+    <rect x="10" y="20" width="190" height="340" rx="10" fill="#f8fafc" stroke="#d9e2ec"/>
+    <text x="105" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#243b53">Windows</text>
+    <rect x="28" y="62" width="154" height="62" rx="8" fill="#fff" stroke="#2f6fde"/>
+    <text x="105" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#102a43">IntelliJ 플러그인</text>
+    <text x="105" y="104" text-anchor="middle" font-size="9" fill="#486581">툴 윈도우 · 우클릭 · diff</text>
+    <rect x="28" y="140" width="154" height="62" rx="8" fill="#fff" stroke="#2f6fde"/>
+    <text x="105" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#102a43">웹 UI (브라우저)</text>
+    <text x="105" y="182" text-anchor="middle" font-size="9" fill="#486581">질의 · 에이전트 · 학습</text>
+    <rect x="28" y="218" width="154" height="62" rx="8" fill="#fff" stroke="#9fb3c8" stroke-dasharray="4 3"/>
+    <text x="105" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#102a43">작업 리포지토리</text>
+    <text x="105" y="260" text-anchor="middle" font-size="9" fill="#486581">C:/…/my-service</text>
+    <rect x="28" y="296" width="154" height="50" rx="8" fill="#fff" stroke="#9fb3c8" stroke-dasharray="4 3"/>
+    <text x="105" y="318" text-anchor="middle" font-size="11" font-weight="700" fill="#102a43">CODE_CONVENTION.md</text>
+    <text x="105" y="334" text-anchor="middle" font-size="9" fill="#486581">msa-convention</text>
+
+    <rect x="230" y="20" width="480" height="340" rx="10" fill="#f8fafc" stroke="#d9e2ec"/>
+    <text x="470" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#243b53">WSL2 Ubuntu</text>
+    <rect x="250" y="62" width="200" height="140" rx="8" fill="#fff" stroke="#102a43"/>
+    <text x="350" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#102a43">에이전트 서버 :8100</text>
+    <text x="262" y="104" font-size="9" fill="#486581">/api/chat     질의 (SSE)</text>
+    <text x="262" y="120" font-size="9" fill="#486581">/api/agent    도구 루프 (SSE)</text>
+    <text x="262" y="136" font-size="9" fill="#486581">/api/learn    예제 · 재학습</text>
+    <text x="262" y="152" font-size="9" fill="#486581">/v1/*         OpenAI 프록시</text>
+    <text x="262" y="176" font-size="9" fill="#2f6fde">변경은 overlay(메모리) →</text>
+    <text x="262" y="190" font-size="9" fill="#2f6fde">사용자 승인 후 디스크 기록</text>
+    <rect x="490" y="62" width="200" height="110" rx="8" fill="#e8f0fe" stroke="#2f6fde"/>
+    <text x="590" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#102a43">vLLM :8000 · GPU1</text>
+    <text x="590" y="102" text-anchor="middle" font-size="9" fill="#243b53">RTX 3060 12GB</text>
+    <text x="590" y="122" text-anchor="middle" font-size="9" fill="#486581">Qwen2.5-Coder-7B AWQ 4bit</text>
+    <text x="590" y="138" text-anchor="middle" font-size="9" fill="#486581">+ LoRA "java-convention"</text>
+    <text x="590" y="154" text-anchor="middle" font-size="9" fill="#486581">32k ctx · KV 63k tokens</text>
+    <rect x="490" y="232" width="200" height="110" rx="8" fill="#fff5e6" stroke="#d98a1c"/>
+    <text x="590" y="254" text-anchor="middle" font-size="11" font-weight="700" fill="#102a43">QLoRA 학습 · GPU0</text>
+    <text x="590" y="272" text-anchor="middle" font-size="9" fill="#243b53">RTX 5070 Ti 16GB</text>
+    <text x="590" y="292" text-anchor="middle" font-size="9" fill="#486581">bf16 원본 → nf4 4bit 로드</text>
+    <text x="590" y="308" text-anchor="middle" font-size="9" fill="#486581">LoRA r=32 · 7개 projection</text>
+    <text x="590" y="324" text-anchor="middle" font-size="9" fill="#486581">assistant 답변에만 loss</text>
+    <rect x="250" y="232" width="200" height="110" rx="8" fill="#fff" stroke="#9fb3c8"/>
+    <text x="350" y="254" text-anchor="middle" font-size="11" font-weight="700" fill="#102a43">학습 데이터 생성기</text>
+    <text x="262" y="276" font-size="9" fill="#486581">규칙 Q&amp;A (문서 파싱)</text>
+    <text x="262" y="292" font-size="9" fill="#486581">위반→수정 14종 × 12 도메인</text>
+    <text x="262" y="308" font-size="9" fill="#486581">표준 구조 스캐폴딩 · 테스트</text>
+    <text x="262" y="324" font-size="9" fill="#486581">+ 화면에서 등록한 예제</text>
+
+    <line x1="182" y1="93" x2="248" y2="110" stroke="#486581" marker-end="url(#a)"/>
+    <line x1="182" y1="171" x2="248" y2="150" stroke="#486581" marker-end="url(#a)"/>
+    <line x1="248" y1="190" x2="184" y2="246" stroke="#486581" stroke-dasharray="4 3" marker-end="url(#a)"/>
+    <line x1="450" y1="117" x2="488" y2="117" stroke="#486581" marker-end="url(#a)"/>
+    <line x1="182" y1="320" x2="248" y2="300" stroke="#486581" marker-end="url(#a)"/>
+    <line x1="450" y1="287" x2="488" y2="287" stroke="#486581" marker-end="url(#a)"/>
+    <line x1="590" y1="232" x2="590" y2="174" stroke="#d98a1c" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="598" y="208" font-size="9" fill="#d98a1c" font-weight="700">LoRA 핫 리로드</text>
+    <line x1="350" y1="202" x2="350" y2="230" stroke="#486581" stroke-dasharray="4 3" marker-end="url(#a)"/>
+    <text x="356" y="220" font-size="9" fill="#486581">재학습 트리거</text>
+  </svg>
+
+  <h3>설계 결정</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:26%">결정</th><th>이유</th></tr></thead>
+    <tbody>
+      <tr><td>학습 GPU0 / 추론 GPU1 분리</td><td>7B QLoRA 학습(약 10GB)과 7B 추론(약 9GB)을 16GB 한 장에 올리면 OOM. 분리하면 <b>재학습 중에도 질의·에이전트 서비스가 계속 돈다.</b> <code>CUDA_DEVICE_ORDER=PCI_BUS_ID</code> 로 nvidia-smi 번호와 일치시킴</td></tr>
+      <tr><td>학습은 bf16 원본, 서빙은 AWQ</td><td>12GB 에 bf16 7B(15GB)는 불가. AWQ 4bit(5.5GB) 위에 LoRA 를 얹어 KV 캐시 63k 토큰 확보 → 32k 컨텍스트로 여러 파일을 한 번에 읽을 수 있음</td></tr>
+      <tr><td>LoRA 를 병합하지 않고 별도 서빙</td><td>재학습 후 <code>/v1/load_lora_adapter</code> 로 무중단 교체. base 모델과 LoRA 를 같은 서버에서 비교 가능</td></tr>
+      <tr><td>Qwen2.5-Coder-7B-Instruct</td><td>자바 성능, 한국어, 32k 컨텍스트, tool calling 템플릿, 공식 AWQ 제공. 3060 12GB 에 32k 컨텍스트로 올릴 수 있는 최대 크기</td></tr>
+      <tr><td>에이전트 서버를 IDE 와 분리</td><td>웹 UI · IntelliJ · Continue 등 OpenAI 호환 도구가 같은 서버를 쓴다. Windows 경로(<code>C:\…</code>)는 서버가 WSL 경로로 변환</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ===================== 4. 학습 ===================== -->
+<section class="page" id="training">
+  <h2>4. 학습 데이터 — 문서 하나에서 수백 개의 예제로</h2>
+  <p>사람이 예제를 손으로 만들지 않도록, <code>CODE_CONVENTION.md</code> 를 파싱하고 규칙별 <b>위반 코드 템플릿을 12개 도메인</b>(상품·주문·쿠폰·회원·배송·리뷰·결제·포인트·장바구니·이벤트·환불·재고)으로 변형했다.
+     도메인마다 유형 enum(예: 쿠폰 = 정액/정률/무료배송)을 달리해 클래스명·분기·패키지가 모두 바뀌도록 했다.</p>
+  <div class="tw"><table>
+    <thead><tr><th style="width:22%">종류</th><th>내용</th><th class="num" style="width:12%">샘플</th></tr></thead>
+    <tbody>
+      <tr><td>위반 → 수정</td><td>R04 if/switch, R01 Map·groupingBy, R02 Dto, R05 private 메소드, R06 비대한 Service, R07 Util, A01 필드 주입, A04·A06 로그/빈 catch, A08·A12 Optional/null, A10 파라미터, A11 와일드카드, A05·A07 Controller — <b>14종 × 12 도메인 × 질문 2형태</b></td><td class="num">336</td></tr>
+      <tr><td>표준 구조 스캐폴딩</td><td>"{도메인} {기능} API 만들어줘" → R00 패키지 구조의 Controller ~ Converter 전체 (질문 3형태)</td><td class="num">36</td></tr>
+      <tr><td>단위 테스트</td><td>Executor 의 Mockito 테스트 (B09 given/when/then, @DisplayName)</td><td class="num">12</td></tr>
+      <tr><td>규칙 Q&amp;A</td><td>문서의 R/S/B 섹션, A01~A12 표 행 → 질문 4형태 × 2 (2차 학습에서 강화)</td><td class="num">290</td></tr>
+      <tr><td>사용자 등록 예제</td><td>화면에서 등록한 Before → After + 이유 → 질문 4형태 + 규칙 Q&amp;A 로 증강</td><td class="num">가변</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">답변은 "위반 규칙 ID → 이유 → <code>// 파일: 경로</code> 헤더가 붙은 완성 코드" 형식으로 통일했다. 이 형식은 에이전트가 모델 출력을 파일 변경으로 해석하는 데에도 쓰인다 (6장).</p>
+
+  <h3>QLoRA 설정</h3>
+  <div class="grid avoid">
+    <table>
+      <tbody>
+        <tr><th style="width:44%">base</th><td>Qwen2.5-Coder-7B-Instruct (bf16)</td></tr>
+        <tr><th>양자화</th><td>nf4 4bit + double quant, bf16 compute</td></tr>
+        <tr><th>LoRA</th><td>r=32, α=64, dropout 0.05, q/k/v/o/gate/up/down</td></tr>
+        <tr><th>loss</th><td>prompt/completion 분리 → 답변에만</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <tbody>
+        <tr><th style="width:44%">길이 / 배치</th><td>4096 토큰, 1 × grad accum 8</td></tr>
+        <tr><th>최적화</th><td>paged AdamW 8bit, lr 1e-4 cosine</td></tr>
+        <tr><th>메모리</th><td>gradient checkpointing, 약 10GB</td></tr>
+        <tr><th>시간</th><td>3 epoch, 177 step, <b>25분</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tw"><table class="avoid">
+    <thead><tr><th>eval loss (학습에 쓰지 않은 5% 샘플)</th><th class="num">epoch 1</th><th class="num">epoch 2</th><th class="num">epoch 3</th><th class="num">시간</th></tr></thead>
+    <tbody><tr><td>1차 — 470 샘플, 177 step</td><td class="num">0.123</td><td class="num">0.044</td><td class="num">0.028</td><td class="num">25분</td></tr>
+    <tr><td>2차 — 641 샘플 (규칙 Q&amp;A 강화), 243 step · <b>학습 화면 버튼으로 실행</b></td><td class="num">0.019</td><td class="num">0.003</td><td class="num">0.002</td><td class="num">32분</td></tr></tbody>
+  </table></div>
+  <div class="callout warn small">템플릿 기반 데이터라 eval loss 는 낮게 나오기 쉽다. 그래서 loss 대신 <b>학습 데이터에 없는 도메인(정산·광고)</b> 문제로 컨벤션 준수를 자동 채점해 효과를 판단했다 (7장).</div>
+</section>
+
+<!-- ===================== 5~6. 에이전트 ===================== -->
+<section class="page" id="agent">
+  <h2>5. 리포지토리 에이전트</h2>
+  <p>시스템 프롬프트(컨벤션 요약 + 작업 규칙 + 리포지토리 파일 목록)와 5개 도구로 모델 ↔ 도구 루프를 최대 30단계 돈다. 결과는 SSE 이벤트로 웹 UI · IntelliJ 에 실시간 전달된다.</p>
+  <div class="tw"><table>
+    <thead><tr><th style="width:22%">도구</th><th>동작</th></tr></thead>
+    <tbody>
+      <tr><td><code>list_files</code> / <code>search</code></td><td>glob 목록, 정규식 내용 검색 (build·.git·.idea 제외)</td></tr>
+      <tr><td><code>read_file</code></td><td>줄 번호 포함 읽기, 큰 파일은 범위 지정, 결과 12,000자 제한</td></tr>
+      <tr><td><code>replace_in_file</code></td><td>정확히 한 번 나오는 텍스트만 교체 (모호하면 거절하고 이유를 모델에 반환)</td></tr>
+      <tr><td><code>write_file</code></td><td>새 파일 생성 / 전체 교체</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="small">
+    <li><b>안전장치</b>: 모든 쓰기는 메모리 overlay 에만 쌓이고, 사용자가 diff 를 보고 파일을 골라 적용해야 디스크에 기록. 리포지토리 밖 경로(<code>..</code>) 거부. 적용 시 원래 줄바꿈(CRLF/LF) 유지</li>
+    <li><b>컨텍스트 관리</b>: 32k 의 70% 를 넘으면 오래된 도구 결과부터 비워 대화를 이어감</li>
+  </ul>
+
+  <h2 style="margin-top:16px;">6. 7B 모델의 한계를 코드로 보완하기</h2>
+  <p>데모 리포지토리(<code>@Autowired</code>, 와일드카드 import, <code>System.out</code>, Map 반환이 섞인 Service)로 E2E 테스트를 반복하며 실패 원인을 하나씩 고쳤다.</p>
+  <div class="tw"><table>
+    <thead><tr><th style="width:5%">#</th><th style="width:38%">관찰한 실패</th><th>보완</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>도구 호출을 표준 tool_calls 대신 <code>```json</code>, <code>&lt;tool_request&gt;</code> 등 <b>매번 다른 텍스트 형식</b>으로 출력 → 아무것도 실행 안 됨</td><td>형식과 무관하게 텍스트 안의 <code>{"name": 도구, "arguments": …}</code> JSON 을 <code>raw_decode</code> 로 스캔해 도구 호출로 인식</td></tr>
+      <tr><td class="num">2</td><td>파일을 읽지 않고 <code>@Autowired</code> 같은 추측 문자열로 교체 시도</td><td>읽지 않은 기존 파일은 수정 거부 → "먼저 read_file" 피드백. 작업 문장에 나온 클래스 파일은 <b>미리 읽어</b> 컨텍스트에 넣음</td></tr>
+      <tr><td class="num">3</td><td>"read_file 을 호출해주세요" 라며 사용자에게 되묻고 종료</td><td>변경 없이 끝나면 "직접 도구를 호출해 계속하라" 넛지 (최대 2회)</td></tr>
+      <tr><td class="num">4</td><td>도구 대신 수정된 <b>파일 전체를 코드 블록</b>으로 출력</td><td><code>// 파일: 경로</code> 헤더 또는 package + 타입 선언이 있는 완성 파일 블록을 변경 제안으로 변환 (읽은 파일만, 스니펫은 무시)</td></tr>
+      <tr><td class="num">5</td><td><code>old_text</code> 의 들여쓰기가 달라 교체 실패</td><td>줄 단위로 공백을 무시하고 유일하게 맞으면 교체, 새 코드는 원래 들여쓰기에 맞춤</td></tr>
+    </tbody>
+  </table></div>
+<pre><span class="c">// 보완 후 데모 결과 (에이전트가 만든 diff)</span>
+ @Service
+<span class="ok">+@RequiredArgsConstructor</span>
+ public class OrderService {
+<span class="bad">-    @Autowired</span>
+<span class="bad">-    private OrderDao orderDao;</span>
+<span class="ok">+    private final OrderDao orderDao;</span>
+     ...
+<span class="bad">-        System.out.println("summary " + orderId);</span>
+<span class="ok">+        log.info("summary {}", orderId);</span></pre>
+</section>
+
+<!-- ===================== 7. 검증 ===================== -->
+<section class="page" id="results">
+  <h2>7. 검증 결과 — 학습에 없던 문제로 채점</h2>
+  <p>학습 데이터에 없는 <b>정산(settlement)·광고(ad)</b> 도메인 문제 5개를 같은 vLLM 서버의 base 모델과 LoRA 모델에 temperature 0 으로 묻고, 규칙별 체크 항목(예: <code>supports(</code> 존재, <code>List&lt;…Executor&gt;</code> 주입, <code>return null</code> 제거)을 자동 채점했다.</p>
+  <div class="tw"><table>
+    <thead><tr><th>케이스</th><th class="num">base</th><th class="num">LoRA 1차</th><th class="num">LoRA 2차</th></tr></thead>
+    <tbody>
+      <tr><td>분기문 + 필드 주입 + return null 리팩터링 (정산)</td><td class="num">1/6</td><td class="num win">5/6</td><td class="num win">6/6</td></tr>
+      <tr><td>Map 반환 + System.out 코드 리뷰 (광고)</td><td class="num">4/5</td><td class="num ">4/5</td><td class="num win">5/5</td></tr>
+      <tr><td>정산 지급 API 처음부터 만들기</td><td class="num">5/9</td><td class="num win">9/9</td><td class="num win">9/9</td></tr>
+      <tr><td>A10 규칙 질문</td><td class="num">1/2</td><td class="num lose">0/2</td><td class="num win">2/2</td></tr>
+      <tr><td>Util 클래스 허용 여부 질문</td><td class="num">1/3</td><td class="num win">2/3</td><td class="num win">3/3</td></tr>
+      <tr><th>합계</th><th class="num">12/25 (48%)</th><th class="num">20/25 (80%)</th><th class="num">25/25 (100%)</th></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">채점 케이스가 5개(25개 체크 항목)로 작아서 100% 가 일반 성능을 보장하지는 않는다. 키워드 채점의 허점을 막기 위해 답변 원문도 직접 확인했다 (A10 = "파라미터 4개 이하, 초과 시 Model 로 묶는다" 로 정확).</p>
+  <div class="grid avoid">
+    <div class="card"><h4>잘 배운 것</h4><p>표준 패키지 구조, Executor + supports + Delegator 패턴, ResultResponse, Service 는 조합만 하는 구조. 새 도메인에서도 9/9 로 구조를 재현했다.</p></div>
+    <div class="card"><h4>약했던 것 → 2차 보완</h4><p>1차 LoRA 는 A10 을 "매직넘버 허용"이라고 지어냈다. 표 행 하나당 질문이 3개뿐이라 형식만 외운 것. 2차에서 질문 형태 4×2 와 요약 줄을 추가했다 (2차 LoRA 는 A10 을 정확히 답하고 5개 케이스 25/25).</p></div>
+  </div>
+
+  <h3>IntelliJ 연동</h3>
+  <div class="tw"><table>
+    <thead><tr><th style="width:34%">기능</th><th>동작</th></tr></thead>
+    <tbody>
+      <tr><td>Java Coder 툴 윈도우</td><td>질의(스트리밍) / 리포지토리 에이전트 — 프로젝트 경로를 자동으로 서버에 전달</td></tr>
+      <tr><td>에디터 우클릭 · 단축키</td><td>선택 코드 컨벤션 리팩터링(<code>Ctrl+Alt+Shift+R</code>) · 리뷰 · 현재 파일 수정(에이전트, <code>Ctrl+Alt+Shift+F</code>)</td></tr>
+      <tr><td>변경 확인</td><td>변경 파일 더블클릭 → <b>IntelliJ 기본 diff 뷰어</b>(원본 vs 에이전트 제안) → 선택/전체 적용 → VFS 새로고침</td></tr>
+      <tr><td>빌드</td><td>IntelliJ Platform Gradle Plugin 2.20 이 <b>설치된 IDE 를 SDK 로 사용</b> (SDK 다운로드 없음), JBR 25 로 Gradle 실행, Java 21 타깃</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ===================== 8. 학습 루프 / 회고 ===================== -->
+<section class="page" id="learning">
+  <h2>8. 개발자가 직접 가르치는 학습 루프</h2>
+  <p>컨벤션은 코드 리뷰에서 계속 생긴다. 리뷰어가 본 코드를 그대로 학습 예제로 만들 수 있게 했다.</p>
+  <svg viewBox="0 0 720 120" width="100%" xmlns="http://www.w3.org/2000/svg" class="avoid">
+    <defs><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#486581"/></marker></defs>
+    <g font-size="10" text-anchor="middle">
+      <rect x="5" y="20" width="130" height="70" rx="8" fill="#fff" stroke="#2f6fde"/><text x="70" y="45" font-weight="700" fill="#102a43">① 코드 선택</text><text x="70" y="62" fill="#486581">diff·코드 드래그</text><text x="70" y="76" fill="#486581">→ Before / After</text>
+      <rect x="150" y="20" width="130" height="70" rx="8" fill="#fff" stroke="#2f6fde"/><text x="215" y="45" font-weight="700" fill="#102a43">② 이유 + 규칙</text><text x="215" y="62" fill="#486581">C01, C02… 자동 부여</text><text x="215" y="76" fill="#486581">기존 규칙에 예제 추가</text>
+      <rect x="295" y="20" width="130" height="70" rx="8" fill="#fff" stroke="#2f6fde"/><text x="360" y="45" font-weight="700" fill="#102a43">③ 즉시 반영</text><text x="360" y="62" fill="#486581">프롬프트에 [C01] 추가</text><text x="360" y="76" fill="#486581">컨벤션 문서에 기록</text>
+      <rect x="440" y="20" width="130" height="70" rx="8" fill="#fff5e6" stroke="#d98a1c"/><text x="505" y="45" font-weight="700" fill="#102a43">④ 재학습 (GPU0)</text><text x="505" y="62" fill="#486581">예제를 질문 형태로 증강</text><text x="505" y="76" fill="#486581">진행률 · loss 표시</text>
+      <rect x="585" y="20" width="130" height="70" rx="8" fill="#e8f0fe" stroke="#2f6fde"/><text x="650" y="45" font-weight="700" fill="#102a43">⑤ 핫 리로드 (GPU1)</text><text x="650" y="62" fill="#486581">unload → load</text><text x="650" y="76" fill="#486581">서비스 중단 없음</text>
+    </g>
+    <g stroke="#486581" marker-end="url(#b)"><line x1="135" y1="55" x2="148" y2="55"/><line x1="280" y1="55" x2="293" y2="55"/><line x1="425" y1="55" x2="438" y2="55"/><line x1="570" y1="55" x2="583" y2="55"/></g>
+  </svg>
+  <pre><span class="c">// 등록한 예제 1개 → 학습 샘플 (질문 4형태 + 규칙 Q&amp;A 3형태 × 2)</span>
+user      : 이 코드 리뷰해줘. 컨벤션 위반이 있으면 규칙 ID 와 함께 알려주고 고쳐줘.  <span class="bad">Date createdAt = new Date();</span>
+assistant : **위반: C01** — 날짜는 java.time 사용
+            java.util.Date 는 가변이고 시간대 처리가 어렵다. java.time 을 쓰고 테스트를 위해 Clock 을 주입한다.
+            <span class="ok">LocalDateTime createdAt = LocalDateTime.now(clock);</span></pre>
+  <p class="small">프롬프트 반영만으로도 모델이 C01 과 Clock 주입을 언급했지만, 규칙 ID 를 틀리거나 Util 클래스를 제안하는 등 부정확했다 → <b>프롬프트는 즉시 효과, 정확도는 재학습</b>으로 역할을 나눴다.</p>
+
+  <h2 style="margin-top:16px;">9. 회고와 다음 단계</h2>
+  <div class="grid avoid">
+    <div class="card"><h4>배운 점</h4><p>작은 로컬 모델로 에이전트를 만들 때 성능의 절반은 모델이 아니라 <b>주변 코드</b>(관대한 파서, 미리 읽기, 안전장치)에서 나온다. 평가 지표도 loss 보다 <b>보지 않은 문제의 규칙 준수 채점</b>이 실제 체감과 맞았다.</p></div>
+    <div class="card"><h4>한계</h4><p>템플릿 합성 데이터라 복잡한 리팩터링(여러 파일에 걸친 R04 분리)은 base 수준. 7B 의 도구 호출은 여전히 불안정하다.</p></div>
+  </div>
+  <div class="tw"><table style="margin-top:10px">
+    <thead><tr><th style="width:30%">다음 단계</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td>실제 리뷰 데이터 수집</td><td>사내 PR 의 "리뷰 지적 → 수정 커밋" 쌍을 자동으로 학습 예제화</td></tr>
+      <tr><td>빌드 검사 도구 연결</td><td>에이전트가 수정 후 <code>msaConventionCheck</code> 를 돌려 위반이 0 이 될 때까지 반복 (msa-convention 규칙 엔진 재사용)</td></tr>
+      <tr><td>에이전트 궤적 학습</td><td>성공한 도구 호출 대화를 모아 학습 → 도구 호출 형식 안정화</td></tr>
+      <tr><td>IntelliJ 학습 등록</td><td>에디터 선택 영역을 바로 Before/After 로 보내는 액션</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</div>
+</body>
+</html>
